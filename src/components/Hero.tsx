@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowDownRight, Download, Mail } from "lucide-react";
 import { HERO_METRICS, PROFILE } from "@/data/portfolio";
+import { BlueprintExtrusionHero } from "./BlueprintExtrusionHero";
 
 export function Hero() {
   return (
@@ -115,99 +116,14 @@ export function Hero() {
             </motion.div>
           </div>
 
-          {/* Right column: Blueprint Sheet Frame (next commit upgrades to scroll-extruded 3D CAD) */}
+          {/* Right column: Scroll-extruded 2D -> 3D CAD blueprint */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.12 }}
             className="min-w-0 lg:col-span-5"
           >
-            <div className="relative border border-[#161614] bg-[#FAF7F0] p-4 shadow-[4px_4px_0px_#CFC7B8]">
-              <div className="mb-3 flex items-center justify-between border-b border-[#CFC7B8] pb-2 font-mono text-[11px] uppercase tracking-wider text-[#524E47]">
-                <span>Fig. 1 — Floor Plan Schematic</span>
-                <span className="text-[#1E40AF]">Scale 1:50</span>
-              </div>
-              <div className="flex aspect-[4/3] items-center justify-center border border-[#CFC7B8] bg-[#F6F2E9] bg-draft-dots p-4">
-                <svg
-                  viewBox="0 0 360 250"
-                  className="h-full w-full"
-                  role="img"
-                  aria-label="2D architectural floor plan blueprint"
-                >
-                  <rect
-                    x="36"
-                    y="32"
-                    width="288"
-                    height="186"
-                    fill="none"
-                    stroke="#1E40AF"
-                    strokeWidth="2"
-                  />
-                  <line
-                    x1="176"
-                    y1="32"
-                    x2="176"
-                    y2="148"
-                    stroke="#1E40AF"
-                    strokeWidth="1.5"
-                  />
-                  <line
-                    x1="36"
-                    y1="138"
-                    x2="132"
-                    y2="138"
-                    stroke="#1E40AF"
-                    strokeWidth="1.5"
-                  />
-                  <line
-                    x1="216"
-                    y1="118"
-                    x2="324"
-                    y2="118"
-                    stroke="#1E40AF"
-                    strokeWidth="1.5"
-                  />
-                  <path
-                    d="M 176 148 A 28 28 0 0 1 148 176"
-                    fill="none"
-                    stroke="#C43B1B"
-                    strokeDasharray="3 3"
-                    strokeWidth="1.2"
-                  />
-                  <text
-                    x="60"
-                    y="92"
-                    fill="#161614"
-                    fontSize="11"
-                    fontFamily="var(--font-jetbrains-mono), monospace"
-                  >
-                    STUDIO BAY
-                  </text>
-                  <text
-                    x="212"
-                    y="80"
-                    fill="#161614"
-                    fontSize="11"
-                    fontFamily="var(--font-jetbrains-mono), monospace"
-                  >
-                    WORKSHOP
-                  </text>
-                  <text
-                    x="212"
-                    y="175"
-                    fill="#524E47"
-                    fontSize="10"
-                    fontFamily="var(--font-jetbrains-mono), monospace"
-                  >
-                    ATRIUM · 2D PLAN
-                  </text>
-                </svg>
-              </div>
-              <div className="mt-3 flex items-center justify-between font-mono text-[10px] text-[#524E47]">
-                <span>2D CAD LAYER</span>
-                <span className="text-[#C43B1B]">60 FPS VIEWPORT SPEC</span>
-              </div>
-            </div>
+            <BlueprintExtrusionHero />
           </motion.div>
         </div>
 
