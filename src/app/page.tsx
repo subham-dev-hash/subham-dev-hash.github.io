@@ -4,6 +4,7 @@ import { OfflineToggle } from "@/components/OfflineToggle";
 import { Hero } from "@/components/Hero";
 import { AlmanacDivider } from "@/components/AlmanacDivider";
 import { ProjectsSection } from "@/components/ProjectsSection";
+import { MorrisBoard } from "@/components/MorrisBoard";
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { TechStackSection } from "@/components/TechStackSection";
 import { OpenSourceSection } from "@/components/OpenSourceSection";
@@ -17,6 +18,8 @@ export default function HomePage() {
       <main>
         <Hero />
         <ProjectsSection />
+        <AlmanacDivider label="Playable Proof" />
+        <MorrisBoard />
         <AlmanacDivider label="Experience" />
         <ExperienceSection />
         <AlmanacDivider label="Stack" />
