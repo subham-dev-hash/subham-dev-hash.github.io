@@ -159,9 +159,9 @@ const SPECS: Record<DiagramKind, InteractiveDiagramSpec> = {
     nodes: [
       {
         id: "client-app",
-        x: 16,
+        x: 12,
         y: 24,
-        w: 146,
+        w: 140,
         h: 56,
         title: "Client + Realm",
         sub: "WebSocket & Cache",
@@ -171,9 +171,9 @@ const SPECS: Record<DiagramKind, InteractiveDiagramSpec> = {
       },
       {
         id: "api-gateway",
-        x: 194,
+        x: 196,
         y: 24,
-        w: 160,
+        w: 152,
         h: 56,
         title: "Node.js Core API",
         sub: "OTP · JWT · Socket",
@@ -183,9 +183,9 @@ const SPECS: Record<DiagramKind, InteractiveDiagramSpec> = {
       },
       {
         id: "redis-bullmq",
-        x: 386,
+        x: 392,
         y: 24,
-        w: 148,
+        w: 146,
         h: 56,
         title: "Redis + BullMQ",
         sub: "Async Job Workers",
@@ -195,9 +195,9 @@ const SPECS: Record<DiagramKind, InteractiveDiagramSpec> = {
       },
       {
         id: "aws-rds",
-        x: 194,
+        x: 196,
         y: 118,
-        w: 160,
+        w: 152,
         h: 52,
         title: "MongoDB / AWS RDS",
         sub: "CCAvenue & KYC",
@@ -207,9 +207,9 @@ const SPECS: Record<DiagramKind, InteractiveDiagramSpec> = {
       },
     ],
     edges: [
-      { from: "client-app", to: "api-gateway", x1: 162, y1: 52, x2: 194, y2: 52, label: "WS/HTTP" },
-      { from: "api-gateway", to: "redis-bullmq", x1: 354, y1: 52, x2: 386, y2: 52, label: "Enqueue" },
-      { from: "redis-bullmq", to: "aws-rds", x1: 440, y1: 80, x2: 354, y2: 138, label: "Persist" },
+      { from: "client-app", to: "api-gateway", x1: 152, y1: 52, x2: 196, y2: 52, label: "WS" },
+      { from: "api-gateway", to: "redis-bullmq", x1: 348, y1: 52, x2: 392, y2: 52, label: "Queue" },
+      { from: "redis-bullmq", to: "aws-rds", x1: 440, y1: 80, x2: 348, y2: 138, label: "Persist" },
     ],
   },
   "multiplayer-realtime": {
@@ -629,7 +629,7 @@ export function SystemDocDiagram({
               <text
                 x={node.x + 12}
                 y={node.y + 40}
-                fill={isSelected ? "#CFC7B8" : "#524E47"}
+                fill={isSelected ? "#F6F2E9" : "#524E47"}
                 fontSize="9"
                 fontFamily="var(--font-jetbrains-mono), monospace"
               >

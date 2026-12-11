@@ -96,7 +96,7 @@ export function TelemetryStrip({
             BUILD <strong className="text-[#161614]">{buildTime}</strong>
           </span>
           <span>
-            SHA <strong className="text-[#C43B1B]">{commitSha}</strong>
+            SHA <strong className="text-[#9F2B11]">{commitSha}</strong>
           </span>
           {rightSlot}
         </div>

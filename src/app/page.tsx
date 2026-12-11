@@ -1,3 +1,4 @@
+import dynamic from "next/dynamic";
 import { Navbar } from "@/components/Navbar";
 import { TelemetryStrip } from "@/components/TelemetryStrip";
 import { OfflineToggle } from "@/components/OfflineToggle";
@@ -5,11 +6,14 @@ import { CommandPalette } from "@/components/CommandPalette";
 import { Hero } from "@/components/Hero";
 import { AlmanacDivider } from "@/components/AlmanacDivider";
 import { ProjectsSection } from "@/components/ProjectsSection";
-import { MorrisBoard } from "@/components/MorrisBoard";
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { TechStackSection } from "@/components/TechStackSection";
 import { OpenSourceSection } from "@/components/OpenSourceSection";
 import { ContactSection } from "@/components/ContactSection";
+
+const MorrisBoard = dynamic(
+  () => import("@/components/MorrisBoard").then((mod) => mod.MorrisBoard)
+);
 
 export default function HomePage() {
   return (

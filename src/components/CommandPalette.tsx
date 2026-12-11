@@ -199,10 +199,10 @@ export function CommandPalette({ showTrigger = false }: { showTrigger?: boolean 
         <button
           type="button"
           onClick={() => setOpen(true)}
-          aria-label="Open command palette (Ctrl+K)"
+          title="Open command palette (Ctrl+K)"
           className="inline-flex items-center gap-1 border border-[#CFC7B8] bg-[#FAF7F0] px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#161614] transition-colors hover:border-[#161614]"
         >
-          <Command className="h-2.5 w-2.5 text-[#C43B1B]" />
+          <Command className="h-2.5 w-2.5 text-[#B53416]" />
           <span>K · Jump</span>
         </button>
       ) : null}

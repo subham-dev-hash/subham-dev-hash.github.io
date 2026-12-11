@@ -15,15 +15,48 @@ export function OfflineToggle() {
     const reg = await navigator.serviceWorker.register("/sw.js", { scope: "/" });
     await navigator.serviceWorker.ready;
 
-    // Collect currently loaded same-origin scripts/styles so offline reloads never miss chunks
-    const assetUrls = new Set<string>(["/", "/resume/", "/Subham_Sahoo_Resume.pdf"]);
+    const assetUrls = new Set<string>([
+      "/",
+      "/resume/",
+      "/Subham_Sahoo_Resume.pdf",
+      "/favicon.ico",
+      "/og-image.png",
+    ]);
+
+    // Capture all currently loaded same-origin resources (scripts, CSS, woff2 fonts, webp images)
+    if (typeof performance !== "undefined" && performance.getEntriesByType) {
+      performance.getEntriesByType("resource").forEach((entry) => {
+        try {
+          const u = new URL(entry.name);
+          if (u.origin === window.location.origin) {
+            assetUrls.add(u.pathname);
+          }
+        } catch {
+          // ignore
+        }
+      });
+    }
+
     document
       .querySelectorAll<HTMLElement>("script[src], link[rel='stylesheet'][href]")
       .forEach((el) => {
-        const raw =
-          el.getAttribute("src") || el.getAttribute("href") || "";
+        const raw = el.getAttribute("src") || el.getAttribute("href") || "";
         if (raw.startsWith("/")) assetUrls.add(raw);
       });
+
+    // Also parse /resume/ static chunk references so navigating offline to /resume/ has 0 misses
+    if (offline) {
+      try {
+        const res = await fetch("/resume/", { cache: "no-store" });
+        if (res.ok) {
+          const html = await res.text();
+          const matches = html.match(/\/_next\/static\/[^"'\s)]+/g) || [];
+          matches.forEach((m) => assetUrls.add(m));
+        }
+      } catch {
+        // ignore if already offline
+      }
+    }
 
     const worker = reg.active || navigator.serviceWorker.controller;
     if (!worker) return;
@@ -40,7 +73,7 @@ export function OfflineToggle() {
         { type: "WARM_URLS", urls: Array.from(assetUrls) },
         [channel.port2]
       );
-      setTimeout(resolve, 1200);
+      setTimeout(resolve, 2000);
     });
 
     worker.postMessage({ type: "SET_OFFLINE", offline });
@@ -109,7 +142,7 @@ export function OfflineToggle() {
       title="Cut network traffic via Service Worker cache to test offline-first reliability"
       className={`inline-flex items-center gap-1.5 border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider transition-colors ${
         isOffline
-          ? "border-[#C43B1B] bg-[#C43B1B] text-[#F6F2E9]"
+          ? "border-[#B53416] bg-[#B53416] text-[#F6F2E9]"
           : "border-[#161614] bg-[#FAF7F0] text-[#161614] hover:bg-[#161614] hover:text-[#F6F2E9]"
       }`}
     >
