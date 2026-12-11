@@ -1,7 +1,9 @@
 const CACHE_NAME = "subham-portfolio-v1";
 const PRECACHE_URLS = [
   "/",
+  "/index.txt",
   "/resume/",
+  "/resume/index.txt",
   "/favicon.ico",
   "/og-image.png",
   "/Subham_Sahoo_Resume.pdf",
