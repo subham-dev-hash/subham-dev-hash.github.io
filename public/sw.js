@@ -1,23 +1,16 @@
-const CACHE_NAME = "subham-portfolio-v1";
-const PRECACHE_URLS = [
+const CACHE_NAME = "subham-portfolio-v2";
+const CORE_PRECACHE_URLS = [
   "/",
   "/index.txt",
   "/resume/",
   "/resume/index.txt",
-  "/favicon.ico",
-  "/og-image.png",
-  "/Subham_Sahoo_Resume.pdf",
-  "/images/projects/hindu-calendar.webp",
-  "/images/projects/astroavastha.webp",
-  "/images/projects/daadi-game.webp",
-  "/images/projects/scamcops.webp",
 ];
 
 let simulatedOffline = false;
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS))
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_PRECACHE_URLS))
   );
   self.skipWaiting();
 });

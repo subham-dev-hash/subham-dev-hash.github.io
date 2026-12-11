@@ -15,15 +15,29 @@ function getCommitSha(): string {
   }
 }
 
+function getBuildTime(): string {
+  if (process.env.NEXT_PUBLIC_BUILD_TIME) {
+    return process.env.NEXT_PUBLIC_BUILD_TIME;
+  }
+  try {
+    // Deterministic across client & server build passes (prevents React hydration mismatch)
+    return execSync("git log -1 --format=%cI", { encoding: "utf8" }).trim();
+  } catch {
+    return "2026-12-11T00:00:00Z";
+  }
+}
+
 const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
   images: {
     unoptimized: true,
   },
+  experimental: {
+    inlineCss: true,
+  },
   env: {
-    NEXT_PUBLIC_BUILD_TIME:
-      process.env.NEXT_PUBLIC_BUILD_TIME || new Date().toISOString(),
+    NEXT_PUBLIC_BUILD_TIME: getBuildTime(),
     NEXT_PUBLIC_COMMIT_SHA: getCommitSha(),
   },
 };

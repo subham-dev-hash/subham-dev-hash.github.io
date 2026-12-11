@@ -17,7 +17,9 @@ export function OfflineToggle() {
 
     const assetUrls = new Set<string>([
       "/",
+      "/index.txt",
       "/resume/",
+      "/resume/index.txt",
       "/Subham_Sahoo_Resume.pdf",
       "/favicon.ico",
       "/og-image.png",
@@ -89,11 +91,24 @@ export function OfflineToggle() {
       setOfflineActive(true);
     }
 
-    if ("serviceWorker" in navigator) {
+    let cancelled = false;
+    let idleId: number | null = null;
+    let timerId: ReturnType<typeof setTimeout> | null = null;
+
+    const registerSw = () => {
+      if (cancelled || !("serviceWorker" in navigator)) return;
       navigator.serviceWorker
         .register("/sw.js", { scope: "/" })
         .then(() => syncSwState(saved))
         .catch(() => {});
+    };
+
+    if (saved) {
+      registerSw();
+    } else if (typeof window.requestIdleCallback === "function") {
+      idleId = window.requestIdleCallback(registerSw, { timeout: 2500 });
+    } else {
+      timerId = globalThis.setTimeout(registerSw, 1800);
     }
 
     const onOnline = () => setNetworkDown(false);
@@ -101,6 +116,13 @@ export function OfflineToggle() {
     window.addEventListener("online", onOnline);
     window.addEventListener("offline", onOffline);
     return () => {
+      cancelled = true;
+      if (idleId !== null && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timerId !== null) {
+        globalThis.clearTimeout(timerId);
+      }
       window.removeEventListener("online", onOnline);
       window.removeEventListener("offline", onOffline);
     };
