@@ -1,4 +1,4 @@
-import { EDUCATION, EXPERIENCE } from "@/data/portfolio";
+import { EDUCATION, EXPERIENCE, LEADERSHIP_EXAMPLES } from "@/data/portfolio";
 import { Reveal } from "./Reveal";
 
 export function ExperienceSection() {
@@ -9,13 +9,47 @@ export function ExperienceSection() {
     >
       <Reveal>
         <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#C43B1B]">
-          Experience &amp; Credentials
+          Leadership &amp; Experience
         </p>
         <h2 className="mt-2 font-serif text-3xl font-medium tracking-tight text-[#161614] sm:text-4xl">
-          Engineering Timeline
+          How I Lead &amp; Ship
         </h2>
       </Reveal>
 
+      {/* How I Lead: 2 concrete engineering examples */}
+      <div className="mt-8 grid gap-6 md:grid-cols-2">
+        {LEADERSHIP_EXAMPLES.map((example, idx) => (
+          <Reveal key={example.title} delay={idx * 0.05}>
+            <article className="flex h-full flex-col justify-between border border-[#161614] bg-[#FAF7F0] p-5 shadow-[4px_4px_0px_#CFC7B8]">
+              <div>
+                <div className="border-b border-[#CFC7B8] pb-2 font-mono text-[11px] uppercase tracking-wider text-[#1E40AF]">
+                  Team Lead Practice · 5-Person Pod
+                </div>
+                <h3 className="mt-3 font-serif text-xl font-medium text-[#161614]">
+                  {example.title}
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#524E47]">
+                  <strong className="font-mono text-[11px] uppercase tracking-wider text-[#161614]">
+                    Context:{" "}
+                  </strong>
+                  {example.context}
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-[#383530]">
+                  <strong className="font-mono text-[11px] uppercase tracking-wider text-[#1E40AF]">
+                    Action:{" "}
+                  </strong>
+                  {example.action}
+                </p>
+              </div>
+              <p className="mt-4 border-t border-[#CFC7B8] pt-3 text-sm font-medium text-[#C43B1B]">
+                Outcome: {example.outcome}
+              </p>
+            </article>
+          </Reveal>
+        ))}
+      </div>
+
+      {/* Experience & Education Ledger */}
       <div className="mt-8 grid gap-6 lg:grid-cols-12">
         <div className="lg:col-span-8">
           {EXPERIENCE.map((exp) => (
