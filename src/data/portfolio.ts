@@ -1,23 +1,24 @@
 export type ProjectCategory =
   | "Mobile"
   | "Web & Systems"
-  | "AI & Automation"
-  | "Open Source";
+  | "AI & Automation";
 
 export type DiagramKind =
   | "cad-pipeline"
   | "mobile-offline"
+  | "bullmq-realtime"
   | "multiplayer-realtime"
   | "monitoring-telemetry"
-  | "ai-pipeline"
-  | "saas-automation";
+  | "ai-pipeline";
 
 export interface ProjectCaseStudy {
   id: string;
+  docNumber: string;
   title: string;
   subtitle: string;
   category: ProjectCategory;
-  tags: string[];
+  isFlagship: boolean;
+  hasLatencyToggle?: boolean;
   visibility: "Company Product" | "Public Open Source";
   frameType: "phone" | "browser";
   diagramKind: DiagramKind;
@@ -26,7 +27,9 @@ export interface ProjectCaseStudy {
   liveUrlLabel: string | null;
   repoUrl: string | null;
   problem: string;
-  architecture: string[];
+  constraint: string;
+  decision: string;
+  result: string;
   metrics: { label: string; value: string }[];
   stack: string[];
 }
@@ -38,6 +41,13 @@ export interface OpenSourceRepo {
   stars?: number;
   url: string;
   highlight: string;
+}
+
+export interface LeadershipExample {
+  title: string;
+  context: string;
+  action: string;
+  outcome: string;
 }
 
 export const PROFILE = {
@@ -65,7 +75,7 @@ export const HERO_METRICS = [
   {
     value: "3+ yrs",
     label: "Production Engineering",
-    detail: "Shipping mobile, WebGL & cloud systems",
+    detail: "Mobile, WebGL & cloud infrastructure",
   },
   {
     value: "1M+",
@@ -87,10 +97,11 @@ export const HERO_METRICS = [
 export const PROJECTS: ProjectCaseStudy[] = [
   {
     id: "cultural-almanac-mobile",
+    docNumber: "DOC-01",
     title: "Telugu Calendar Panchangam",
     subtitle: "Offline-first cultural almanac utility engineered for low-RAM Android",
     category: "Mobile",
-    tags: ["Mobile", "Offline-First"],
+    isFlagship: true,
     visibility: "Company Product",
     frameType: "phone",
     diagramKind: "mobile-offline",
@@ -99,12 +110,13 @@ export const PROJECTS: ProjectCaseStudy[] = [
     liveUrlLabel: null,
     repoUrl: null,
     problem:
-      "Deliver instant daily calendar, festival, and panchang lookups on entry-level, low-RAM Android devices in areas with unreliable mobile connectivity.",
-    architecture: [
-      "Engineered an offline-first SQLite data layer with composite indexed queries achieving sub-100ms screen loads.",
-      "Eliminated startup bottlenecks by trimming JS bundle weight and optimizing native cold-start initialization on older Android versions.",
-      "Integrated Google AdMob monetization with lifecycle-aware preloading so ad renders never stutter low-RAM scroll performance.",
-    ],
+      "Deliver daily calendar, festival, and panchang lookups reliably in regions with intermittent cellular connectivity.",
+    constraint:
+      "Target users run entry-level Android phones with tight RAM ceilings where large JS bundles or network-bound queries stutter.",
+    decision:
+      "Replaced remote lookups with a local SQLite store using composite indexes, trimmed cold-start JS initialization, and preloaded AdMob slots off the scroll path.",
+    result:
+      "Sustained sub-100ms screen queries offline and scaled smoothly to a 4.2★ Play Store rating.",
     metrics: [
       { label: "Play Rating", value: "4.2★" },
       { label: "Query Speed", value: "<100ms" },
@@ -114,10 +126,11 @@ export const PROJECTS: ProjectCaseStudy[] = [
   },
   {
     id: "cad-2d-3d-studio",
+    docNumber: "DOC-02",
     title: "Browser 2D/3D Architectural CAD Studio",
     subtitle: "Bi-directional floor plan & WebGL parametric modeling engine",
     category: "Web & Systems",
-    tags: ["Web & Systems", "3D / CAD"],
+    isFlagship: true,
     visibility: "Company Product",
     frameType: "browser",
     diagramKind: "cad-pipeline",
@@ -126,12 +139,13 @@ export const PROJECTS: ProjectCaseStudy[] = [
     liveUrlLabel: null,
     repoUrl: null,
     problem:
-      "Desktop CAD tools lock architectural interior workflows behind heavy installs; browser alternatives frequently drop below 20 FPS on complex multi-floor scenes.",
-    architecture: [
-      "Built bi-directional state synchronization linking 2D floor-plan edits directly to a 3D Three.js WebGL scene graph.",
-      "Sustained fluid 60 FPS viewport interaction by caching mesh hierarchies, removing redundant scene traversals, and throttling raycasting by over 90%.",
-      "Integrated OpenCascade.js WASM for parametric cabinetry geometry, multi-part PBR materials, AWS S3 multi-floor persistence, AI snapshot rendering, and client-side architectural PDF exports.",
-    ],
+      "Interior and architectural CAD workflows usually require heavy desktop installs because browser WebGL scenes stall on multi-floor geometry.",
+    constraint:
+      "Keep 2D plan edits synchronized in real time with 3D PBR cabinetry and parametric cuts without dropping viewport frames.",
+    decision:
+      "Cached Three.js mesh hierarchies, eliminated full-scene traversals, throttled pointer raycasting by >90%, and compiled parametric geometry through OpenCascade.js WASM with S3 + client PDF exports.",
+    result:
+      "Maintained 60 FPS viewport interaction across multi-floor scenes directly inside the browser.",
     metrics: [
       { label: "Viewport Rate", value: "60 FPS" },
       { label: "Raycast Cut", value: ">90%" },
@@ -148,24 +162,27 @@ export const PROJECTS: ProjectCaseStudy[] = [
   },
   {
     id: "consultation-backend-app",
-    title: "AstroAvastha Consultation Platform",
-    subtitle: "High-concurrency live WebSocket chat, 3D planetary views & billing",
-    category: "Mobile",
-    tags: ["Mobile", "Web & Systems"],
+    docNumber: "DOC-03",
+    title: "AstroAvastha & BullMQ Worker Architecture",
+    subtitle: "High-concurrency live WebSocket chat, async job queues & billing",
+    category: "Web & Systems",
+    isFlagship: true,
+    hasLatencyToggle: true,
     visibility: "Company Product",
     frameType: "phone",
-    diagramKind: "mobile-offline",
+    diagramKind: "bullmq-realtime",
     screenshotSrc: "/images/projects/astroavastha.webp",
     liveUrl: "https://astroavastha.com/",
     liveUrlLabel: "Visit Live Platform",
     repoUrl: null,
     problem:
-      "Support real-time paid consultations, interactive 3D visualizations, and multi-language push notifications under traffic spikes without dropping WebSocket frames.",
-    architecture: [
-      "Architected shared Node.js/TypeScript services backed by MongoDB, Redis caching, and BullMQ queues on AWS (EC2, S3, RDS).",
-      "Added offline caching with Realm, Redux Persist, and Fast Image alongside localized Firebase push notifications, lifting user engagement by 35%.",
-      "Implemented phone OTP + JWT auth, CCAvenue payment flows, and automated consultant KYC bank verification.",
-    ],
+      "Synchronous PDF chart generation, multi-language push dispatches, and KYC checks blocked shared Node.js API handlers during peak consultation traffic.",
+    constraint:
+      "Keep live WebSocket chat and OTP/JWT endpoints responsive while running heavy background workflows on AWS EC2/RDS.",
+    decision:
+      "Decoupled heavy jobs into BullMQ Redis worker queues, layered Redis caching ahead of MongoDB, and added Realm + Redux Persist offline caching in the mobile client.",
+    result:
+      "Cut blocking API latency via async worker offload and lifted mobile user engagement by 35%.",
     metrics: [
       { label: "Engagement", value: "+35%" },
       { label: "Cache Layer", value: "Redis" },
@@ -183,10 +200,11 @@ export const PROJECTS: ProjectCaseStudy[] = [
   },
   {
     id: "multiplayer-board-voice",
+    docNumber: "DOC-04",
     title: "Daadi Multiplayer Strategy Game",
     subtitle: "Sub-100ms Socket.IO state sync, WebRTC voice & off-thread AI",
     category: "Mobile",
-    tags: ["Mobile", "Real-Time"],
+    isFlagship: false,
     visibility: "Company Product",
     frameType: "phone",
     diagramKind: "multiplayer-realtime",
@@ -195,12 +213,13 @@ export const PROJECTS: ProjectCaseStudy[] = [
     liveUrlLabel: "Google Play Store",
     repoUrl: null,
     problem:
-      "Keep competitive 9 Men's Morris matches responsive across flaky mobile networks while running AI opponents and live voice channels simultaneously.",
-    architecture: [
-      "Synchronized board state over Socket.IO at sub-100ms with resilient reconnect handling across network drops and app background switches.",
-      "Moved Minimax + Alpha-Beta Pruning search off the main React Native JS thread so touch animations remain uninterrupted.",
-      "Built subscription-gated WebRTC voice channels, ELO matchmaking queues, AdMob rewarded ads, and Google Play IAP with server-side receipt verification.",
-    ],
+      "Keep competitive 9 Men's Morris matches synchronized across mobile network drops while running AI search and voice chat.",
+    constraint:
+      "Running Minimax search on the React Native JS thread froze touch animations during mid-game turns.",
+    decision:
+      "Moved Minimax + Alpha-Beta Pruning off the main JS thread, synced board state over Socket.IO with reconnect queues, and gated WebRTC voice + Google Play IAP via server-side receipt checks.",
+    result:
+      "Delivered <100ms multiplayer state sync with fluid touch interaction and verified in-app monetization.",
     metrics: [
       { label: "State Sync", value: "<100ms" },
       { label: "Voice", value: "WebRTC" },
@@ -217,10 +236,11 @@ export const PROJECTS: ProjectCaseStudy[] = [
   },
   {
     id: "uptime-monitoring-platform",
+    docNumber: "DOC-05",
     title: "Distributed Uptime & Telemetry Platform",
     subtitle: "Cron-scheduled endpoint health checks & OpenTelemetry tracing",
     category: "Web & Systems",
-    tags: ["Web & Systems", "Observability"],
+    isFlagship: false,
     visibility: "Company Product",
     frameType: "browser",
     diagramKind: "monitoring-telemetry",
@@ -229,12 +249,13 @@ export const PROJECTS: ProjectCaseStudy[] = [
     liveUrlLabel: null,
     repoUrl: null,
     problem:
-      "Provide small-to-mid engineering teams affordable 30-second health checks, instant outage alerting, and full latency history without heavy enterprise tooling.",
-    architecture: [
-      "Designed a cron-scheduled monitoring engine executing 30-second to 5-minute probes via Next.js API routes and Prisma ORM.",
-      "Dispatched automated downtime and recovery email alerts within seconds of failed health thresholds.",
-      "Wired NextAuth.js authentication, Cashfree subscription billing (Free, Pro, Business), and OpenTelemetry + Grafana observability.",
-    ],
+      "Small engineering teams needed 30-second outage detection and span latency history without heavy enterprise APM overhead.",
+    constraint:
+      "Run configurable 30s–5m checks across hundreds of URLs with multi-tier billing and fast alert dispatch.",
+    decision:
+      "Built cron-driven Next.js probes backed by Prisma ORM, NextAuth.js, Cashfree subscriptions, and OpenTelemetry + Grafana span tracing.",
+    result:
+      "Monitored 500+ endpoints with email incident alerts firing within seconds of downtime.",
     metrics: [
       { label: "Sites Tracked", value: "500+" },
       { label: "Probe Cadence", value: "30s–5m" },
@@ -251,10 +272,11 @@ export const PROJECTS: ProjectCaseStudy[] = [
   },
   {
     id: "ai-sales-automation",
+    docNumber: "DOC-06",
     title: "AI Lead-Scoring & Outreach Pipeline",
     subtitle: "Multi-LLM lead qualification with human-in-the-loop approval",
     category: "AI & Automation",
-    tags: ["AI & Automation", "Web & Systems"],
+    isFlagship: false,
     visibility: "Company Product",
     frameType: "browser",
     diagramKind: "ai-pipeline",
@@ -263,12 +285,13 @@ export const PROJECTS: ProjectCaseStudy[] = [
     liveUrlLabel: null,
     repoUrl: null,
     problem:
-      "Manual B2B lead triage and personalized follow-up drafting bottlenecked sales velocity and created inconsistent response tracking.",
-    architecture: [
-      "Orchestrated asynchronous lead qualification, email drafting, and reply sentiment analysis using Mistral, LLaMA 3.1, and OpenAI APIs on BullMQ workers.",
-      "Built a 0–100 intent scoring engine ranking leads by budget, company size, and project requirements.",
-      "Added a human-in-the-loop approval dashboard for reviewing, editing, or regenerating AI drafts before dispatch, plus OpenTelemetry pipeline tracing.",
-    ],
+      "Manual B2B lead triage and follow-up email drafting created slow response loops and inconsistent qualification.",
+    constraint:
+      "Prevent unreviewed LLM hallucinations from reaching prospects while routing complex vs. simple tasks cost-effectively.",
+    decision:
+      "Queued Mistral, LLaMA 3.1, and OpenAI inference on BullMQ workers, added a 0–100 intent scorer, and gated outbound sends behind a human approval queue.",
+    result:
+      "Reduced manual follow-up effort by 60% with full OpenTelemetry pipeline visibility.",
     metrics: [
       { label: "Manual Follow-ups", value: "-60%" },
       { label: "Lead Scoring", value: "0–100" },
@@ -285,10 +308,11 @@ export const PROJECTS: ProjectCaseStudy[] = [
   },
   {
     id: "ai-scam-scanner",
+    docNumber: "DOC-07",
     title: "Scamcops AI Fraud Scanner",
     subtitle: "Cross-platform message & screenshot fraud detector",
     category: "AI & Automation",
-    tags: ["AI & Automation", "Mobile"],
+    isFlagship: false,
     visibility: "Company Product",
     frameType: "phone",
     diagramKind: "ai-pipeline",
@@ -297,12 +321,13 @@ export const PROJECTS: ProjectCaseStudy[] = [
     liveUrlLabel: null,
     repoUrl: null,
     problem:
-      "Users receive suspicious SMS and WhatsApp screenshots daily and need immediate fraud verdicts without exposing personal data to permanent server logs.",
-    architecture: [
-      "Built a cross-platform React Native chat interface supporting both raw text and screenshot uploads.",
-      "Integrated ImageKit.io for transient encrypted image URL generation and OpenAI GPT-4 mini for structured confidence-rated scam verdicts.",
-      "Enforced a strict zero-PII storage policy where user messages and screenshots are never persisted.",
-    ],
+      "Mobile users needed immediate fraud checks on suspicious SMS and WhatsApp screenshots.",
+    constraint:
+      "Analyze screenshots accurately without storing sensitive personal conversations or PII on backend servers.",
+    decision:
+      "Built a React Native chat scanner pairing transient ImageKit.io uploads with OpenAI GPT-4 mini confidence verdicts and zero-PII retention.",
+    result:
+      "Shipped cross-platform iOS/Android scam detection with encrypted transit and zero persisted user data.",
     metrics: [
       { label: "Platforms", value: "iOS & Android" },
       { label: "Inference", value: "GPT-4 mini" },
@@ -311,107 +336,89 @@ export const PROJECTS: ProjectCaseStudy[] = [
     stack: ["React Native", "TypeScript", "OpenAI API", "ImageKit.io"],
   },
   {
-    id: "creator-dm-saas",
-    title: "CreatorDM",
-    subtitle: "Open-source Instagram comment-to-DM & drip automation SaaS",
-    category: "Open Source",
-    tags: ["Open Source", "Web & Systems"],
-    visibility: "Public Open Source",
+    id: "topskyll-code-engine",
+    docNumber: "DOC-08",
+    title: "TopSkyll Technical Assessment Engine",
+    subtitle: "Multi-language code execution sandbox & talent marketplace",
+    category: "Web & Systems",
+    isFlagship: false,
+    visibility: "Company Product",
     frameType: "browser",
-    diagramKind: "saas-automation",
+    diagramKind: "monitoring-telemetry",
     screenshotSrc: null,
-    liveUrl: null,
-    liveUrlLabel: null,
-    repoUrl: "https://github.com/subham-dev-hash/CreatorDM",
+    liveUrl: "https://topskyll.com/",
+    liveUrlLabel: "Visit TopSkyll",
+    repoUrl: null,
     problem:
-      "Creators lose inbound leads buried in post comments; manual DM replies do not scale during viral spikes.",
-    architecture: [
-      "Built an automation engine triggering personalized DMs from Instagram comment keywords with configurable drip follow-ups.",
-      "Implemented lead capture pipelines, campaign state management, and conversion analytics on a Node.js backend + React/Vite frontend.",
-    ],
+      "Technical hiring workflows needed automated multi-language code evaluation and proctoring telemetry.",
+    constraint:
+      "Isolate untrusted candidate code execution while streaming real-time test results to employer dashboards.",
+    decision:
+      "Containerized multi-language execution workers behind Next.js/Node.js REST APIs with PostgreSQL persistence and live anti-cheat monitoring.",
+    result:
+      "Automated candidate submission grading and helped streamline employer evaluation workflows.",
     metrics: [
-      { label: "Repo Status", value: "Pinned" },
-      { label: "Workflow", value: "Comment → DM" },
-      { label: "Stack", value: "Node + React" },
+      { label: "Execution", value: "Docker Sandbox" },
+      { label: "Frontend", value: "Next.js SSR" },
+      { label: "Database", value: "PostgreSQL" },
     ],
-    stack: ["Node.js", "React", "Vite", "JavaScript", "REST APIs"],
-  },
-  {
-    id: "career-vault",
-    title: "Career Vault",
-    subtitle: "Developer-first TypeScript command center for job pipelines",
-    category: "Open Source",
-    tags: ["Open Source", "Web & Systems"],
-    visibility: "Public Open Source",
-    frameType: "browser",
-    diagramKind: "saas-automation",
-    screenshotSrc: null,
-    liveUrl: null,
-    liveUrlLabel: null,
-    repoUrl: "https://github.com/subham-dev-hash/carrer-vault",
-    problem:
-      "Spreadsheets break down when tracking tailored resumes, interview stages, and response rates across dozens of applications.",
-    architecture: [
-      "Designed a TypeScript application tracker with structured pipeline stages, progress visualization, and resume version management.",
-    ],
-    metrics: [
-      { label: "Repo Status", value: "Pinned" },
-      { label: "Language", value: "TypeScript" },
-      { label: "Focus", value: "Pipeline UX" },
-    ],
-    stack: ["TypeScript", "React", "State Management"],
+    stack: ["Next.js", "Node.js", "PostgreSQL", "Docker", "REST APIs"],
   },
 ];
 
 export const OPEN_SOURCE_ARCHIVE: OpenSourceRepo[] = [
   {
-    name: "Task_Manager_App",
+    name: "CreatorDM",
     description:
-      "Cross-platform task manager built with React Native, Firebase, Redux Toolkit, local SQLite storage, and Notifee scheduled notifications.",
-    language: "TypeScript",
-    url: "https://github.com/subham-dev-hash/Task_Manager_App",
-    highlight: "Offline SQLite + Notifee",
-  },
-  {
-    name: "PartOfSpeech_Recognition_App",
-    description:
-      "React Native NLP utility that parses user sentences and highlights grammatical parts of speech with color-coded tokens.",
+      "Production SaaS for Instagram comment-to-DM automation, drip campaigns, lead management, and conversion analytics.",
     language: "JavaScript",
-    url: "https://github.com/subham-dev-hash/PartOfSpeech_Recognition_App",
-    highlight: "Pinned Mobile Repo",
+    url: "https://github.com/subham-dev-hash/CreatorDM",
+    highlight: "Pinned · Node + React",
   },
   {
-    name: "Bus_Reservation_System",
+    name: "carrer-vault",
     description:
-      "Java & Spring Boot REST API handling bus routes, bookings, and role-based session validation across admin and user portals.",
-    language: "Java",
-    stars: 4,
-    url: "https://github.com/subham-dev-hash/Bus_Reservation_System",
-    highlight: "4★ · Spring Boot + MySQL",
-  },
-  {
-    name: "Waste-Management-and-Recycling",
-    description:
-      "Data-driven urban waste and recycling analytics model paired with FastAPI & Flask dashboards for Indian city metrics.",
-    language: "Jupyter / Python",
-    url: "https://github.com/subham-dev-hash/Waste-Management-and-Recycling",
-    highlight: "Pinned ML / FastAPI",
-  },
-  {
-    name: "Cryptocurrency-Liquidity-Prediction",
-    description:
-      "ML regression pipeline engineering volatility, moving averages, and liquidity ratios served over FastAPI + Streamlit.",
-    language: "Python / FastAPI",
-    url: "https://github.com/subham-dev-hash/Cryptocurrency-Liquidity-Prediction",
-    highlight: "Low-Latency Inference",
+      "Developer-first TypeScript command center for tracking job applications, visualizing funnel progress, and managing resume versions.",
+    language: "TypeScript",
+    url: "https://github.com/subham-dev-hash/carrer-vault",
+    highlight: "Pinned · Career Vault",
   },
   {
     name: "Agentic_AI",
     description:
-      "Experimental TypeScript repository exploring tool-calling agent loops, prompt orchestration, and multi-step execution.",
+      "TypeScript exploration of tool-calling agent loops, structured prompt orchestration, and multi-step execution.",
     language: "TypeScript",
     url: "https://github.com/subham-dev-hash/Agentic_AI",
     highlight: "Agent Workflows",
+  },
+  {
+    name: "Task_Manager_App",
+    description:
+      "Cross-platform task manager built with React Native, Firebase, Redux Toolkit, local SQLite storage, and Notifee notifications.",
+    language: "TypeScript",
+    url: "https://github.com/subham-dev-hash/Task_Manager_App",
+    highlight: "Offline SQLite + Notifee",
+  },
+];
+
+export const LEADERSHIP_EXAMPLES: LeadershipExample[] = [
+  {
+    title: "Schema & Composite Index Code Reviews",
+    context:
+      "During code review on high-frequency mobile feed and lookup endpoints, unindexed MongoDB/SQLite filters were causing full collection scans under load.",
+    action:
+      "Standardized PR review checklists around query explain plans, enforced composite indexes before merge, and mentored the 5-person pod on payload pagination.",
+    outcome:
+      "Prevented tail-latency regressions across low-RAM mobile clients and shared backend clusters.",
+  },
+  {
+    title: "Production Incident Triage & Queue Isolation",
+    context:
+      "Heavy PDF exports and multi-language notification bursts intermittently starved shared Node.js API workers during peak consultation windows.",
+    action:
+      "Led incident root-cause isolation using CloudWatch/OpenTelemetry traces, moved bursty workloads onto dedicated BullMQ queues, and shipped automated threshold alerts.",
+    outcome:
+      "Stabilized live WebSocket traffic and gave the team predictable failure boundaries during traffic spikes.",
   },
 ];
 
@@ -423,7 +430,7 @@ export const EXPERIENCE = [
     location: "Remote",
     teamSize: "Lead 5-member team",
     summary:
-      "Own end-to-end architecture, mobile releases, backend throughput, and cloud deployments across multiple production B2C mobile apps and SaaS web platforms.",
+      "Own end-to-end architecture, mobile releases, backend throughput, and cloud deployments across production B2C mobile apps and SaaS web platforms.",
     highlights: [
       "Led a 5-member engineering team: scoped sprint tasks, ran PR code reviews, mentored developers on API schemas & composite DB indexing, and resolved production incidents.",
       "Owned React Native releases and production debugging across cultural utilities, live consultation platforms, multiplayer games, and AI fraud-detection apps.",
