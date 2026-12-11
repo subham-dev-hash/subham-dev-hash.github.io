@@ -3,13 +3,13 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  Briefcase,
   ChevronDown,
   ChevronUp,
   ExternalLink,
   FolderGit2,
   GitBranch,
   Layers,
-  Lock,
 } from "lucide-react";
 import {
   PROJECTS,
@@ -29,10 +29,13 @@ const CATEGORIES: ("All" | ProjectCategory)[] = [
 ];
 
 function ProjectCard({ project }: { project: ProjectCaseStudy }) {
-  const [viewMode, setViewMode] = useState<"mockup" | "diagram">("mockup");
+  const hasScreenshot = Boolean(project.screenshotSrc);
+  const [viewMode, setViewMode] = useState<"mockup" | "diagram">(
+    hasScreenshot ? "mockup" : "diagram"
+  );
   const [expanded, setExpanded] = useState(false);
 
-  const isAnonymized = project.visibility === "Anonymized Company Product";
+  const isCompany = project.visibility === "Company Product";
 
   return (
     <motion.article
@@ -44,66 +47,64 @@ function ProjectCard({ project }: { project: ProjectCaseStudy }) {
       className="group flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0D1117]/90 p-5 transition-colors hover:border-white/20"
     >
       <div>
-        {/* Top Meta Bar */}
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <span
             className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] ${
-              isAnonymized
-                ? "border-amber-400/25 bg-amber-400/10 text-amber-300"
+              isCompany
+                ? "border-sky-400/25 bg-sky-400/10 text-sky-300"
                 : "border-emerald-400/25 bg-emerald-400/10 text-emerald-300"
             }`}
           >
-            {isAnonymized ? (
-              <Lock className="h-3 w-3" />
+            {isCompany ? (
+              <Briefcase className="h-3 w-3" />
             ) : (
               <GitBranch className="h-3 w-3" />
             )}
             <span>{project.visibility}</span>
           </span>
 
-          <div className="flex items-center gap-1 rounded-lg border border-white/10 bg-zinc-950 p-0.5 font-mono text-[11px]">
-            <button
-              type="button"
-              onClick={() => setViewMode("mockup")}
-              className={`rounded-md px-2 py-1 transition-colors ${
-                viewMode === "mockup"
-                  ? "bg-white/10 text-zinc-100"
-                  : "text-zinc-500 hover:text-zinc-300"
-              }`}
-            >
-              Preview
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode("diagram")}
-              className={`inline-flex items-center gap-1 rounded-md px-2 py-1 transition-colors ${
-                viewMode === "diagram"
-                  ? "bg-sky-400/15 text-sky-300"
-                  : "text-zinc-500 hover:text-zinc-300"
-              }`}
-            >
-              <Layers className="h-3 w-3" />
-              <span>Architecture</span>
-            </button>
-          </div>
+          {hasScreenshot ? (
+            <div className="flex items-center gap-1 rounded-lg border border-white/10 bg-zinc-950 p-0.5 font-mono text-[11px]">
+              <button
+                type="button"
+                onClick={() => setViewMode("mockup")}
+                className={`rounded-md px-2 py-1 transition-colors ${
+                  viewMode === "mockup"
+                    ? "bg-white/10 text-zinc-100"
+                    : "text-zinc-500 hover:text-zinc-300"
+                }`}
+              >
+                Preview
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode("diagram")}
+                className={`inline-flex items-center gap-1 rounded-md px-2 py-1 transition-colors ${
+                  viewMode === "diagram"
+                    ? "bg-sky-400/15 text-sky-300"
+                    : "text-zinc-500 hover:text-zinc-300"
+                }`}
+              >
+                <Layers className="h-3 w-3" />
+                <span>Architecture</span>
+              </button>
+            </div>
+          ) : null}
         </div>
 
-        {/* Visual Frame: Device Mockup OR Custom SVG Architecture Diagram */}
         <div className="mb-5">
-          {viewMode === "mockup" ? (
+          {viewMode === "mockup" && hasScreenshot ? (
             <DeviceMockup project={project} />
           ) : (
             <ArchitectureDiagram kind={project.diagramKind} />
           )}
         </div>
 
-        {/* Title & Subtitle */}
         <h3 className="text-lg font-semibold tracking-tight text-zinc-100">
           {project.title}
         </h3>
         <p className="mt-1 text-sm text-zinc-400">{project.subtitle}</p>
 
-        {/* Scale Metrics */}
         <div className="mt-4 grid grid-cols-3 gap-2">
           {project.metrics.map((metric) => (
             <div
@@ -120,7 +121,6 @@ function ProjectCard({ project }: { project: ProjectCaseStudy }) {
           ))}
         </div>
 
-        {/* Problem */}
         <div className="mt-4">
           <div className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
             Problem
@@ -130,7 +130,6 @@ function ProjectCard({ project }: { project: ProjectCaseStudy }) {
           </p>
         </div>
 
-        {/* Collapsible Architecture Breakdown */}
         <div className="mt-3">
           <button
             type="button"
@@ -160,7 +159,6 @@ function ProjectCard({ project }: { project: ProjectCaseStudy }) {
         </div>
       </div>
 
-      {/* Footer: Stack & Links */}
       <div className="mt-5 border-t border-white/10 pt-4">
         <div className="flex flex-wrap gap-1.5">
           {project.stack.map((tech) => (
@@ -173,39 +171,33 @@ function ProjectCard({ project }: { project: ProjectCaseStudy }) {
           ))}
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center gap-2.5">
-          {project.liveUrl ? (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-sky-400/35 bg-sky-400/10 px-3 py-1.5 font-mono text-xs text-sky-300 transition-colors hover:bg-sky-400/20"
-            >
-              <ExternalLink className="h-3.5 w-3.5" />
-              <span>{project.liveUrlLabel}</span>
-            </a>
-          ) : (
-            <span
-              title="Add liveUrl in src/data/portfolio.ts when ready to publish"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-zinc-700 bg-zinc-900/50 px-3 py-1.5 font-mono text-[11px] text-zinc-500"
-            >
-              <ExternalLink className="h-3 w-3" />
-              <span>{project.liveUrlLabel}</span>
-            </span>
-          )}
+        {project.liveUrl || project.repoUrl ? (
+          <div className="mt-4 flex flex-wrap items-center gap-2.5">
+            {project.liveUrl && project.liveUrlLabel ? (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-sky-400/35 bg-sky-400/10 px-3 py-1.5 font-mono text-xs text-sky-300 transition-colors hover:bg-sky-400/20"
+              >
+                <ExternalLink className="h-3.5 w-3.5" />
+                <span>{project.liveUrlLabel}</span>
+              </a>
+            ) : null}
 
-          {project.repoUrl ? (
-            <a
-              href={project.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 font-mono text-xs text-zinc-200 transition-colors hover:border-white/25 hover:text-white"
-            >
-              <FolderGit2 className="h-3.5 w-3.5 text-emerald-400" />
-              <span>GitHub Repo</span>
-            </a>
-          ) : null}
-        </div>
+            {project.repoUrl ? (
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 font-mono text-xs text-zinc-200 transition-colors hover:border-white/25 hover:text-white"
+              >
+                <FolderGit2 className="h-3.5 w-3.5 text-emerald-400" />
+                <span>GitHub Repo</span>
+              </a>
+            ) : null}
+          </div>
+        ) : null}
       </div>
     </motion.article>
   );
@@ -226,23 +218,21 @@ export function ProjectsSection() {
   return (
     <section id="work" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
       <Reveal>
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
             <p className="font-mono text-xs uppercase tracking-widest text-sky-400">
-              01 // Proof of Work
+              Proof of Work
             </p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-zinc-50 sm:text-3xl">
               Production Case Studies &amp; Systems
             </h2>
-            <p className="mt-2 max-w-2xl text-sm text-zinc-400 sm:text-base">
-              Client and employer products are anonymized to respect
-              confidentiality while detailing real architecture, throughput, and
-              scale. Toggle any card to inspect its system topology diagram.
+            <p className="mt-2 max-w-xl text-sm text-zinc-400 sm:text-base">
+              Real architecture, constraints, and throughput across mobile apps,
+              browser CAD, telemetry, and open-source tooling.
             </p>
           </div>
 
-          {/* Interactive Filter Tabs */}
-          <div className="flex flex-wrap gap-1.5 rounded-xl border border-white/10 bg-[#0D1117] p-1">
+          <div className="flex flex-wrap items-center gap-1 rounded-xl border border-white/10 bg-[#0D1117] p-1 lg:flex-nowrap">
             {CATEGORIES.map((category) => {
               const isActive = activeCategory === category;
               return (
@@ -250,9 +240,9 @@ export function ProjectsSection() {
                   key={category}
                   type="button"
                   onClick={() => setActiveCategory(category)}
-                  className={`relative rounded-lg px-3 py-1.5 font-mono text-xs transition-colors ${
+                  className={`relative whitespace-nowrap rounded-lg px-2.5 py-1.5 font-mono text-xs transition-colors ${
                     isActive
-                      ? "text-zinc-950 font-semibold"
+                      ? "font-semibold text-zinc-950"
                       : "text-zinc-400 hover:text-zinc-100"
                   }`}
                 >
@@ -275,10 +265,7 @@ export function ProjectsSection() {
         </div>
       </Reveal>
 
-      <motion.div
-        layout
-        className="mt-10 grid gap-6 md:grid-cols-2"
-      >
+      <motion.div layout className="mt-10 grid gap-6 md:grid-cols-2">
         <AnimatePresence mode="popLayout">
           {filteredProjects.map((project) => (
             <ProjectCard key={project.id} project={project} />

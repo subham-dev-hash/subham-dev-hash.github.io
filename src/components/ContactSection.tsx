@@ -36,9 +36,7 @@ export function ContactSection() {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) return;
 
-    const hasConfiguredKey =
-      PROFILE.web3formsAccessKey &&
-      PROFILE.web3formsAccessKey !== "YOUR_WEB3FORMS_ACCESS_KEY";
+    const hasConfiguredKey = Boolean(PROFILE.web3formsAccessKey);
 
     if (!hasConfiguredKey) {
       const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
@@ -169,9 +167,6 @@ export function ContactSection() {
                   <span className="inline-flex items-center gap-2 font-mono text-xs text-zinc-300">
                     <Mail className="h-4 w-4 text-sky-400" />
                     Send a Message
-                  </span>
-                  <span className="font-mono text-[10px] text-zinc-500">
-                    Static Web3Forms / Mailto Ready
                   </span>
                 </div>
 

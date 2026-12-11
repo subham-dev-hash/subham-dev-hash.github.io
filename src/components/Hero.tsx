@@ -22,13 +22,13 @@ export function Hero() {
       />
 
       <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-14 sm:px-6 lg:pb-24 lg:pt-20">
-        <div className="grid items-center gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+          <div className="min-w-0 lg:col-span-7">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="mb-5 inline-flex flex-wrap items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1"
+              className="mb-5 inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1"
             >
               <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
               <span className="font-mono text-xs text-emerald-300">
@@ -150,7 +150,7 @@ export function Hero() {
               delay: 0.14,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="lg:col-span-5"
+            className="min-w-0 lg:col-span-5"
           >
             <HeroSystemDiagram />
           </motion.div>

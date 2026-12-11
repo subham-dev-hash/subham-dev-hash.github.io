@@ -38,16 +38,16 @@ const DIAGRAMS: Record<DiagramKind, DiagramSpec> = {
         accent: "sky",
       },
       {
-        x: 194,
+        x: 186,
         y: 26,
-        w: 148,
+        w: 168,
         h: 54,
         title: "Three.js Mesh Cache",
-        sub: "60 FPS · >90% Raycast Cut",
+        sub: "60 FPS · Raycast Throttled",
         accent: "emerald",
       },
       {
-        x: 386,
+        x: 388,
         y: 26,
         w: 146,
         h: 54,
@@ -75,8 +75,8 @@ const DIAGRAMS: Record<DiagramKind, DiagramSpec> = {
       },
     ],
     edges: [
-      { x1: 150, y1: 53, x2: 194, y2: 53, label: "Sync" },
-      { x1: 342, y1: 53, x2: 386, y2: 53, label: "B-Rep" },
+      { x1: 150, y1: 53, x2: 186, y2: 53, label: "Sync" },
+      { x1: 354, y1: 53, x2: 388, y2: 53, label: "B-Rep" },
       { x1: 245, y1: 80, x2: 195, y2: 122 },
       { x1: 295, y1: 80, x2: 355, y2: 122 },
     ],
@@ -108,7 +108,7 @@ const DIAGRAMS: Record<DiagramKind, DiagramSpec> = {
         w: 148,
         h: 54,
         title: "Node.js + Redis",
-        sub: "50+ Services & OTP JWT",
+        sub: "Services · OTP & JWT",
         accent: "sky",
       },
       {
@@ -117,7 +117,7 @@ const DIAGRAMS: Record<DiagramKind, DiagramSpec> = {
         w: 146,
         h: 50,
         title: "BullMQ Workers",
-        sub: "-40% API Response Time",
+        sub: "Async Queue Workers",
         accent: "zinc",
       },
       {
@@ -211,7 +211,7 @@ const DIAGRAMS: Record<DiagramKind, DiagramSpec> = {
         w: 150,
         h: 54,
         title: "Probe Workers",
-        sub: "500+ Endpoints Tracked",
+        sub: "Scheduled Health Checks",
         accent: "emerald",
       },
       {
@@ -482,20 +482,20 @@ export function ArchitectureDiagram({ kind }: { kind: DiagramKind }) {
 export function HeroSystemDiagram() {
   return (
     <div className="rounded-2xl border border-white/10 bg-[#0B0F17]/90 p-5 shadow-2xl shadow-black/60 backdrop-blur-md">
-      <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-3">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
         <div className="flex items-center gap-2">
           <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse" />
           <span className="font-mono text-xs text-zinc-300">
             production_architecture.svg
           </span>
         </div>
-        <span className="rounded border border-sky-400/25 bg-sky-400/10 px-2 py-0.5 font-mono text-[10px] text-sky-300">
-          3+ YRS SHIPPED
+        <span className="shrink-0 rounded border border-sky-400/25 bg-sky-400/10 px-2 py-0.5 font-mono text-[10px] whitespace-nowrap text-sky-300">
+          PRODUCTION TOPOLOGY
         </span>
       </div>
 
       <svg
-        viewBox="0 0 460 320"
+        viewBox="0 0 480 342"
         className="w-full h-auto"
         role="img"
         aria-label="Full-stack and React Native production architecture diagram"
@@ -522,12 +522,12 @@ export function HeroSystemDiagram() {
           fontSize="10"
           fontFamily="var(--font-jetbrains-mono), monospace"
         >
-          01 // CLIENT RUNTIMES
+          CLIENT RUNTIMES
         </text>
         <rect
           x="14"
           y="28"
-          width="206"
+          width="216"
           height="62"
           rx="8"
           fill="#0F172A"
@@ -541,41 +541,41 @@ export function HeroSystemDiagram() {
           x="28"
           y="71"
           fill="#94A3B8"
-          fontSize="10"
+          fontSize="9.5"
           fontFamily="var(--font-jetbrains-mono), monospace"
         >
-          SQLite · Realm · WebRTC · 1M+ DL
+          SQLite · Realm · WebRTC
         </text>
 
         <rect
-          x="240"
+          x="250"
           y="28"
-          width="206"
+          width="216"
           height="62"
           rx="8"
           fill="#0F172A"
           stroke="#38BDF8"
           strokeOpacity="0.55"
         />
-        <text x="254" y="51" fill="#F8FAFC" fontSize="12" fontWeight="600">
+        <text x="264" y="51" fill="#F8FAFC" fontSize="12" fontWeight="600">
           Next.js + Three.js / WASM
         </text>
         <text
-          x="254"
+          x="264"
           y="71"
           fill="#94A3B8"
-          fontSize="10"
+          fontSize="9.5"
           fontFamily="var(--font-jetbrains-mono), monospace"
         >
-          60 FPS CAD · Static / App Router
+          60 FPS CAD · Static Export
         </text>
 
         {/* Arrows Down */}
         <line
-          x1="117"
+          x1="150"
           y1="90"
-          x2="165"
-          y2="128"
+          x2="180"
+          y2="136"
           stroke="#38BDF8"
           strokeOpacity="0.65"
           strokeWidth="1.5"
@@ -583,10 +583,10 @@ export function HeroSystemDiagram() {
           markerEnd="url(#hero-arrow)"
         />
         <line
-          x1="343"
+          x1="330"
           y1="90"
-          x2="295"
-          y2="128"
+          x2="300"
+          y2="136"
           stroke="#38BDF8"
           strokeOpacity="0.65"
           strokeWidth="1.5"
@@ -597,42 +597,42 @@ export function HeroSystemDiagram() {
         {/* Layer 2: Services & Queues */}
         <text
           x="14"
-          y="120"
+          y="128"
           fill="#64748B"
           fontSize="10"
           fontFamily="var(--font-jetbrains-mono), monospace"
         >
-          02 // DISTRIBUTED SERVICES
+          DISTRIBUTED SERVICES
         </text>
         <rect
           x="14"
-          y="130"
-          width="432"
+          y="138"
+          width="452"
           height="68"
           rx="8"
           fill="#0F172A"
           stroke="#10B981"
           strokeOpacity="0.55"
         />
-        <text x="28" y="155" fill="#F8FAFC" fontSize="12" fontWeight="600">
-          Node.js / TypeScript Core · 50+ Production APIs
+        <text x="28" y="163" fill="#F8FAFC" fontSize="12" fontWeight="600">
+          Node.js / TypeScript Core APIs
         </text>
         <text
           x="28"
-          y="177"
+          y="185"
           fill="#6EE7B7"
-          fontSize="10"
+          fontSize="9.5"
           fontFamily="var(--font-jetbrains-mono), monospace"
         >
-          BullMQ Workers (-40% Latency) · Socket.IO (&lt;100ms) · Redis Cache
+          BullMQ Workers · Socket.IO (&lt;100ms) · Redis Cache
         </text>
 
         {/* Arrows Down */}
         <line
-          x1="130"
-          y1="198"
-          x2="130"
-          y2="236"
+          x1="165"
+          y1="206"
+          x2="165"
+          y2="252"
           stroke="#38BDF8"
           strokeOpacity="0.65"
           strokeWidth="1.5"
@@ -640,10 +640,10 @@ export function HeroSystemDiagram() {
           markerEnd="url(#hero-arrow)"
         />
         <line
-          x1="330"
-          y1="198"
-          x2="330"
-          y2="236"
+          x1="335"
+          y1="206"
+          x2="335"
+          y2="252"
           stroke="#38BDF8"
           strokeOpacity="0.65"
           strokeWidth="1.5"
@@ -654,52 +654,52 @@ export function HeroSystemDiagram() {
         {/* Layer 3: Data, AI & Cloud */}
         <text
           x="14"
-          y="228"
+          y="244"
           fill="#64748B"
           fontSize="10"
           fontFamily="var(--font-jetbrains-mono), monospace"
         >
-          03 // DATA, LLM &amp; CLOUD OPS
+          DATA, LLM &amp; CLOUD OPS
         </text>
         <rect
           x="14"
-          y="238"
-          width="206"
+          y="254"
+          width="216"
           height="66"
           rx="8"
           fill="#111827"
           stroke="#3F3F46"
         />
-        <text x="28" y="262" fill="#F8FAFC" fontSize="12" fontWeight="600">
+        <text x="28" y="278" fill="#F8FAFC" fontSize="12" fontWeight="600">
           MongoDB · PostgreSQL · AI
         </text>
         <text
           x="28"
-          y="283"
+          y="299"
           fill="#94A3B8"
-          fontSize="10"
+          fontSize="9.5"
           fontFamily="var(--font-jetbrains-mono), monospace"
         >
           OpenAI · Mistral · LLaMA 3.1
         </text>
 
         <rect
-          x="240"
-          y="238"
-          width="206"
+          x="250"
+          y="254"
+          width="216"
           height="66"
           rx="8"
           fill="#111827"
           stroke="#3F3F46"
         />
-        <text x="254" y="262" fill="#F8FAFC" fontSize="12" fontWeight="600">
+        <text x="264" y="278" fill="#F8FAFC" fontSize="12" fontWeight="600">
           AWS + Docker + Telemetry
         </text>
         <text
-          x="254"
-          y="283"
+          x="264"
+          y="299"
           fill="#94A3B8"
-          fontSize="10"
+          fontSize="9.5"
           fontFamily="var(--font-jetbrains-mono), monospace"
         >
           EC2/S3/RDS · GitHub CI · OTel

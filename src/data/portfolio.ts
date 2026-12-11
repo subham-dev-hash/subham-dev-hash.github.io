@@ -18,20 +18,12 @@ export interface ProjectCaseStudy {
   subtitle: string;
   category: ProjectCategory;
   tags: string[];
-  visibility: "Anonymized Company Product" | "Public Open Source";
+  visibility: "Company Product" | "Public Open Source";
   frameType: "phone" | "browser";
   diagramKind: DiagramKind;
-  /**
-   * Drop your screenshot inside `public/images/projects/` and set e.g.:
-   * screenshotSrc: "/images/projects/cad-studio.png"
-   */
   screenshotSrc: string | null;
-  screenshotPlaceholderLabel: string;
-  /**
-   * Replace `null` with your live Play Store / App Store / Web URL when ready.
-   */
   liveUrl: string | null;
-  liveUrlLabel: string;
+  liveUrlLabel: string | null;
   repoUrl: string | null;
   problem: string;
   architecture: string[];
@@ -61,32 +53,25 @@ export const PROFILE = {
   resumePdfPath: "/Subham_Sahoo_Resume.pdf",
   availability: "Open to Senior Product & Full-Stack / Mobile Roles",
   summary:
-    "Product-focused engineer with 3+ years shipping offline-first React Native apps (1M+ Play Store downloads), low-latency Node.js/TypeScript backends (50+ microservices), 60 FPS WebGL/WASM CAD interfaces, and production LLM workflows on AWS.",
-  /**
-   * Static contact form config (Web3Forms).
-   * 1. Get a free access key at https://web3forms.com/
-   * 2. Replace the placeholder string below (or set NEXT_PUBLIC_WEB3FORMS_KEY in GitHub Actions secrets).
-   * Until configured, submitting the form gracefully opens a pre-filled email draft.
-   */
-  web3formsAccessKey:
-    process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "YOUR_WEB3FORMS_ACCESS_KEY",
+    "Product-focused engineer building offline-first React Native apps, distributed Node.js/TypeScript backends, 60 FPS WebGL/WASM CAD studios, and LLM automation pipelines on AWS.",
+  web3formsAccessKey: process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "",
 };
 
 export const HERO_METRICS = [
   {
+    value: "3+ yrs",
+    label: "Production Engineering",
+    detail: "Shipping mobile, WebGL & cloud systems",
+  },
+  {
     value: "1M+",
     label: "Mobile App Downloads",
-    detail: "4.2★ Play Store rating · Sub-100ms SQLite",
+    detail: "Scaled Android utility on low-RAM devices",
   },
   {
     value: "50+",
     label: "Production Services",
     detail: "Node.js, TypeScript, Redis & BullMQ on AWS",
-  },
-  {
-    value: "500+",
-    label: "Monitored Endpoints",
-    detail: "30s–5m cron probes + OpenTelemetry tracing",
   },
   {
     value: "-40%",
@@ -98,18 +83,16 @@ export const HERO_METRICS = [
 export const PROJECTS: ProjectCaseStudy[] = [
   {
     id: "cultural-almanac-mobile",
-    title: "Offline-First Cultural Almanac App",
-    subtitle: "High-scale React Native utility scaled to 1M+ installs",
+    title: "Telugu Calendar Panchangam",
+    subtitle: "Offline-first cultural almanac utility engineered for low-RAM Android",
     category: "Mobile",
     tags: ["Mobile", "Offline-First"],
-    visibility: "Anonymized Company Product",
+    visibility: "Company Product",
     frameType: "phone",
     diagramKind: "mobile-offline",
-    screenshotSrc: null, // TODO: e.g. "/images/projects/almanac-mobile.png"
-    screenshotPlaceholderLabel:
-      "Drop mobile screenshot in public/images/projects/almanac-mobile.png",
-    liveUrl: null, // TODO: Add Play Store URL
-    liveUrlLabel: "Play Store Link (Placeholder)",
+    screenshotSrc: "/images/projects/hindu-calendar.webp",
+    liveUrl: null,
+    liveUrlLabel: null,
     repoUrl: null,
     problem:
       "Deliver instant daily calendar, festival, and panchang lookups on entry-level, low-RAM Android devices in areas with unreliable mobile connectivity.",
@@ -119,9 +102,9 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "Integrated Google AdMob monetization with lifecycle-aware preloading so ad renders never stutter low-RAM scroll performance.",
     ],
     metrics: [
-      { label: "Downloads", value: "1M+" },
-      { label: "Store Rating", value: "4.2★" },
-      { label: "Query Latency", value: "<100ms" },
+      { label: "Play Rating", value: "4.2★" },
+      { label: "Query Speed", value: "<100ms" },
+      { label: "Storage", value: "SQLite" },
     ],
     stack: ["React Native", "TypeScript", "SQLite", "Node.js", "AdMob"],
   },
@@ -131,14 +114,12 @@ export const PROJECTS: ProjectCaseStudy[] = [
     subtitle: "Bi-directional floor plan & WebGL parametric modeling engine",
     category: "Web & Systems",
     tags: ["Web & Systems", "3D / CAD"],
-    visibility: "Anonymized Company Product",
+    visibility: "Company Product",
     frameType: "browser",
     diagramKind: "cad-pipeline",
-    screenshotSrc: null, // TODO: e.g. "/images/projects/cad-studio.png"
-    screenshotPlaceholderLabel:
-      "Drop CAD viewport screenshot in public/images/projects/cad-studio.png",
-    liveUrl: null, // TODO: Add live web deployment URL
-    liveUrlLabel: "Live Web App (Placeholder)",
+    screenshotSrc: null,
+    liveUrl: null,
+    liveUrlLabel: null,
     repoUrl: null,
     problem:
       "Desktop CAD tools lock architectural interior workflows behind heavy installs; browser alternatives frequently drop below 20 FPS on complex multi-floor scenes.",
@@ -163,29 +144,27 @@ export const PROJECTS: ProjectCaseStudy[] = [
   },
   {
     id: "consultation-backend-app",
-    title: "Live Consultation & Telemetry Platform",
-    subtitle: "50+ Node.js microservices powering real-time chat & 3D charts",
+    title: "AstroAvastha Consultation Platform",
+    subtitle: "High-concurrency live WebSocket chat, 3D planetary views & billing",
     category: "Mobile",
     tags: ["Mobile", "Web & Systems"],
-    visibility: "Anonymized Company Product",
+    visibility: "Company Product",
     frameType: "phone",
     diagramKind: "mobile-offline",
-    screenshotSrc: null, // TODO: e.g. "/images/projects/consultation-app.png"
-    screenshotPlaceholderLabel:
-      "Drop app screenshot in public/images/projects/consultation-app.png",
-    liveUrl: null, // TODO: Add Play Store URL
-    liveUrlLabel: "Play Store Link (Placeholder)",
+    screenshotSrc: "/images/projects/astroavastha.webp",
+    liveUrl: "https://astroavastha.com/",
+    liveUrlLabel: "Visit Live Platform",
     repoUrl: null,
     problem:
       "Support real-time paid consultations, interactive 3D visualizations, and multi-language push notifications under traffic spikes without dropping WebSocket frames.",
     architecture: [
-      "Architected 50+ Node.js/TypeScript services backed by MongoDB, Redis caching, and BullMQ queues on AWS (EC2, S3, RDS).",
+      "Architected shared Node.js/TypeScript services backed by MongoDB, Redis caching, and BullMQ queues on AWS (EC2, S3, RDS).",
       "Added offline caching with Realm, Redux Persist, and Fast Image alongside localized Firebase push notifications, lifting user engagement by 35%.",
       "Implemented phone OTP + JWT auth, CCAvenue payment flows, and automated consultant KYC bank verification.",
     ],
     metrics: [
-      { label: "Microservices", value: "50+" },
       { label: "Engagement", value: "+35%" },
+      { label: "Cache Layer", value: "Redis" },
       { label: "Cloud Stack", value: "AWS EC2/RDS" },
     ],
     stack: [
@@ -200,18 +179,16 @@ export const PROJECTS: ProjectCaseStudy[] = [
   },
   {
     id: "multiplayer-board-voice",
-    title: "Real-Time Multiplayer Strategy Game",
+    title: "Daadi Multiplayer Strategy Game",
     subtitle: "Sub-100ms Socket.IO state sync, WebRTC voice & off-thread AI",
     category: "Mobile",
     tags: ["Mobile", "Real-Time"],
-    visibility: "Anonymized Company Product",
+    visibility: "Company Product",
     frameType: "phone",
     diagramKind: "multiplayer-realtime",
-    screenshotSrc: null, // TODO: e.g. "/images/projects/multiplayer-game.png"
-    screenshotPlaceholderLabel:
-      "Drop gameplay screenshot in public/images/projects/multiplayer-game.png",
-    liveUrl: null, // TODO: Add Play Store URL
-    liveUrlLabel: "Play Store Link (Placeholder)",
+    screenshotSrc: "/images/projects/daadi-game.webp",
+    liveUrl: "https://play.google.com/store/apps/details?id=com.playdaadi.game",
+    liveUrlLabel: "Google Play Store",
     repoUrl: null,
     problem:
       "Keep competitive 9 Men's Morris matches responsive across flaky mobile networks while running AI opponents and live voice channels simultaneously.",
@@ -223,7 +200,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     metrics: [
       { label: "State Sync", value: "<100ms" },
       { label: "Voice", value: "WebRTC" },
-      { label: "Monetization", value: "Play IAP" },
+      { label: "Billing", value: "Play IAP" },
     ],
     stack: [
       "React Native",
@@ -236,18 +213,16 @@ export const PROJECTS: ProjectCaseStudy[] = [
   },
   {
     id: "uptime-monitoring-platform",
-    title: "Distributed Uptime & Incident Platform",
-    subtitle: "500+ monitored websites with 30s probes & OpenTelemetry tracing",
+    title: "Distributed Uptime & Telemetry Platform",
+    subtitle: "Cron-scheduled endpoint health checks & OpenTelemetry tracing",
     category: "Web & Systems",
     tags: ["Web & Systems", "Observability"],
-    visibility: "Anonymized Company Product",
+    visibility: "Company Product",
     frameType: "browser",
     diagramKind: "monitoring-telemetry",
-    screenshotSrc: null, // TODO: e.g. "/images/projects/uptime-dashboard.png"
-    screenshotPlaceholderLabel:
-      "Drop dashboard screenshot in public/images/projects/uptime-dashboard.png",
-    liveUrl: null, // TODO: Add live web URL
-    liveUrlLabel: "Live Dashboard (Placeholder)",
+    screenshotSrc: null,
+    liveUrl: null,
+    liveUrlLabel: null,
     repoUrl: null,
     problem:
       "Provide small-to-mid engineering teams affordable 30-second health checks, instant outage alerting, and full latency history without heavy enterprise tooling.",
@@ -258,7 +233,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     ],
     metrics: [
       { label: "Sites Tracked", value: "500+" },
-      { label: "Probe Interval", value: "30s–5m" },
+      { label: "Probe Cadence", value: "30s–5m" },
       { label: "Tracing", value: "OTel + Grafana" },
     ],
     stack: [
@@ -276,14 +251,12 @@ export const PROJECTS: ProjectCaseStudy[] = [
     subtitle: "Multi-LLM lead qualification with human-in-the-loop approval",
     category: "AI & Automation",
     tags: ["AI & Automation", "Web & Systems"],
-    visibility: "Anonymized Company Product",
+    visibility: "Company Product",
     frameType: "browser",
     diagramKind: "ai-pipeline",
-    screenshotSrc: null, // TODO: e.g. "/images/projects/ai-sales-funnel.png"
-    screenshotPlaceholderLabel:
-      "Drop workflow UI screenshot in public/images/projects/ai-sales-funnel.png",
-    liveUrl: null, // TODO: Add live web URL
-    liveUrlLabel: "Case Study Link (Placeholder)",
+    screenshotSrc: null,
+    liveUrl: null,
+    liveUrlLabel: null,
     repoUrl: null,
     problem:
       "Manual B2B lead triage and personalized follow-up drafting bottlenecked sales velocity and created inconsistent response tracking.",
@@ -293,9 +266,9 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "Added a human-in-the-loop approval dashboard for reviewing, editing, or regenerating AI drafts before dispatch, plus OpenTelemetry pipeline tracing.",
     ],
     metrics: [
-      { label: "Manual Work", value: "-60%" },
-      { label: "API Latency", value: "-40%" },
+      { label: "Manual Follow-ups", value: "-60%" },
       { label: "Lead Scoring", value: "0–100" },
+      { label: "Models", value: "3 LLMs" },
     ],
     stack: [
       "Next.js",
@@ -308,21 +281,19 @@ export const PROJECTS: ProjectCaseStudy[] = [
   },
   {
     id: "ai-scam-scanner",
-    title: "Privacy-First AI Scam Verdict App",
+    title: "Scamcops AI Fraud Scanner",
     subtitle: "Cross-platform message & screenshot fraud detector",
     category: "AI & Automation",
     tags: ["AI & Automation", "Mobile"],
-    visibility: "Anonymized Company Product",
+    visibility: "Company Product",
     frameType: "phone",
     diagramKind: "ai-pipeline",
-    screenshotSrc: null, // TODO: e.g. "/images/projects/scam-scanner.png"
-    screenshotPlaceholderLabel:
-      "Drop mobile verdict screenshot in public/images/projects/scam-scanner.png",
-    liveUrl: null, // TODO: Add Play Store / App Store URL
-    liveUrlLabel: "Store Link (Placeholder)",
+    screenshotSrc: "/images/projects/scamcops.webp",
+    liveUrl: null,
+    liveUrlLabel: null,
     repoUrl: null,
     problem:
-      "Users receive suspicious SMS/WhatsApp screenshots daily and need immediate fraud verdicts without exposing personal data to permanent server logs.",
+      "Users receive suspicious SMS and WhatsApp screenshots daily and need immediate fraud verdicts without exposing personal data to permanent server logs.",
     architecture: [
       "Built a cross-platform React Native chat interface supporting both raw text and screenshot uploads.",
       "Integrated ImageKit.io for transient encrypted image URL generation and OpenAI GPT-4 mini for structured confidence-rated scam verdicts.",
@@ -331,7 +302,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     metrics: [
       { label: "Platforms", value: "iOS & Android" },
       { label: "Inference", value: "GPT-4 mini" },
-      { label: "Data Policy", value: "Zero PII" },
+      { label: "Retention", value: "Zero PII" },
     ],
     stack: ["React Native", "TypeScript", "OpenAI API", "ImageKit.io"],
   },
@@ -344,11 +315,9 @@ export const PROJECTS: ProjectCaseStudy[] = [
     visibility: "Public Open Source",
     frameType: "browser",
     diagramKind: "saas-automation",
-    screenshotSrc: null, // TODO: e.g. "/images/projects/creator-dm.png"
-    screenshotPlaceholderLabel:
-      "Drop CreatorDM dashboard screenshot in public/images/projects/creator-dm.png",
+    screenshotSrc: null,
     liveUrl: null,
-    liveUrlLabel: "Live Demo (Placeholder)",
+    liveUrlLabel: null,
     repoUrl: "https://github.com/subham-dev-hash/CreatorDM",
     problem:
       "Creators lose inbound leads buried in post comments; manual DM replies do not scale during viral spikes.",
@@ -372,11 +341,9 @@ export const PROJECTS: ProjectCaseStudy[] = [
     visibility: "Public Open Source",
     frameType: "browser",
     diagramKind: "saas-automation",
-    screenshotSrc: null, // TODO: e.g. "/images/projects/career-vault.png"
-    screenshotPlaceholderLabel:
-      "Drop Career Vault UI screenshot in public/images/projects/career-vault.png",
+    screenshotSrc: null,
     liveUrl: null,
-    liveUrlLabel: "Live Demo (Placeholder)",
+    liveUrlLabel: null,
     repoUrl: "https://github.com/subham-dev-hash/carrer-vault",
     problem:
       "Spreadsheets break down when tracking tailored resumes, interview stages, and response rates across dozens of applications.",
@@ -454,10 +421,10 @@ export const EXPERIENCE = [
     summary:
       "Own end-to-end architecture, mobile releases, backend throughput, and cloud deployments across multiple production B2C mobile apps and SaaS web platforms.",
     highlights: [
-      "Led a 5-member engineering team: scoped sprint tasks, ran PR code reviews, mentored developers on API schemas & DB indexing, and resolved production incidents.",
-      "Shipped and maintained multiple production React Native apps (1M+ download offline cultural utility, 50+ microservice live consultation app, real-time Socket.IO/WebRTC multiplayer game, and GPT-4 mini scam scanner).",
-      "Moved CPU/IO-heavy tasks into BullMQ background workers on shared Node.js/TypeScript backends, reducing API response times by 40%.",
-      "Built Next.js production platforms including a 60 FPS Three.js + OpenCascade.js WASM 2D/3D CAD studio, a 500+ website uptime monitor with OpenTelemetry/Grafana, a multi-language code execution engine, and an LLM sales funnel (-60% manual follow-ups).",
+      "Led a 5-member engineering team: scoped sprint tasks, ran PR code reviews, mentored developers on API schemas & composite DB indexing, and resolved production incidents.",
+      "Owned React Native releases and production debugging across cultural utilities, live consultation platforms, multiplayer games, and AI fraud-detection apps.",
+      "Offloaded blocking jobs into BullMQ background queues on shared Node.js/TypeScript backends to improve API throughput under peak load.",
+      "Built Next.js production platforms spanning browser 2D/3D CAD viewports, automated website uptime monitoring, multi-language code execution, and LLM outreach workflows.",
       "Automated AWS (EC2, S3, RDS) + Docker deployments with GitHub Actions CI/CD and CloudWatch latency/storage alerting.",
     ],
   },
