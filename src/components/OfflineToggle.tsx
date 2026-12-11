@@ -1,0 +1,130 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import { Wifi, WifiOff } from "lucide-react";
+
+export function OfflineToggle() {
+  const [supported, setSupported] = useState(false);
+  const [offlineActive, setOfflineActive] = useState(false);
+  const [networkDown, setNetworkDown] = useState(false);
+  const [cachedCount, setCachedCount] = useState<number | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  const syncSwState = useCallback(async (offline: boolean) => {
+    if (!("serviceWorker" in navigator)) return;
+    const reg = await navigator.serviceWorker.register("/sw.js", { scope: "/" });
+    await navigator.serviceWorker.ready;
+
+    // Collect currently loaded same-origin scripts/styles so offline reloads never miss chunks
+    const assetUrls = new Set<string>(["/", "/resume/", "/Subham_Sahoo_Resume.pdf"]);
+    document
+      .querySelectorAll<HTMLElement>("script[src], link[rel='stylesheet'][href]")
+      .forEach((el) => {
+        const raw =
+          el.getAttribute("src") || el.getAttribute("href") || "";
+        if (raw.startsWith("/")) assetUrls.add(raw);
+      });
+
+    const worker = reg.active || navigator.serviceWorker.controller;
+    if (!worker) return;
+
+    await new Promise<void>((resolve) => {
+      const channel = new MessageChannel();
+      channel.port1.onmessage = (evt) => {
+        if (typeof evt.data?.cachedCount === "number") {
+          setCachedCount(evt.data.cachedCount);
+        }
+        resolve();
+      };
+      worker.postMessage(
+        { type: "WARM_URLS", urls: Array.from(assetUrls) },
+        [channel.port2]
+      );
+      setTimeout(resolve, 1200);
+    });
+
+    worker.postMessage({ type: "SET_OFFLINE", offline });
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    setSupported("serviceWorker" in navigator);
+    setNetworkDown(!navigator.onLine);
+
+    const saved = window.sessionStorage.getItem("portfolio_offline_mode") === "1";
+    if (saved) {
+      setOfflineActive(true);
+    }
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker
+        .register("/sw.js", { scope: "/" })
+        .then(() => syncSwState(saved))
+        .catch(() => {});
+    }
+
+    const onOnline = () => setNetworkDown(false);
+    const onOffline = () => setNetworkDown(true);
+    window.addEventListener("online", onOnline);
+    window.addEventListener("offline", onOffline);
+    return () => {
+      window.removeEventListener("online", onOnline);
+      window.removeEventListener("offline", onOffline);
+    };
+  }, [syncSwState]);
+
+  async function handleToggle() {
+    if (!supported || busy) return;
+    const next = !offlineActive;
+    setBusy(true);
+    try {
+      await syncSwState(next);
+      window.sessionStorage.setItem("portfolio_offline_mode", next ? "1" : "0");
+      setOfflineActive(next);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  useEffect(() => {
+    const onCustomToggle = () => {
+      handleToggle();
+    };
+    window.addEventListener("portfolio:toggle-offline", onCustomToggle);
+    return () => {
+      window.removeEventListener("portfolio:toggle-offline", onCustomToggle);
+    };
+  });
+
+  if (!supported) return null;
+
+  const isOffline = offlineActive || networkDown;
+
+  return (
+    <button
+      type="button"
+      onClick={handleToggle}
+      disabled={busy}
+      aria-pressed={isOffline}
+      title="Cut network traffic via Service Worker cache to test offline-first reliability"
+      className={`inline-flex items-center gap-1.5 border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider transition-colors ${
+        isOffline
+          ? "border-[#C43B1B] bg-[#C43B1B] text-[#F6F2E9]"
+          : "border-[#161614] bg-[#FAF7F0] text-[#161614] hover:bg-[#161614] hover:text-[#F6F2E9]"
+      }`}
+    >
+      {isOffline ? (
+        <WifiOff className="h-3 w-3" />
+      ) : (
+        <Wifi className="h-3 w-3 text-[#1E40AF]" />
+      )}
+      <span>
+        {busy
+          ? "Caching..."
+          : isOffline
+            ? `Offline Mode On${cachedCount ? ` (${cachedCount})` : ""}`
+            : "Offline Mode"}
+      </span>
+    </button>
+  );
+}

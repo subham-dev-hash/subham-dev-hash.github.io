@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/Navbar";
 import { TelemetryStrip } from "@/components/TelemetryStrip";
+import { OfflineToggle } from "@/components/OfflineToggle";
 import { Hero } from "@/components/Hero";
 import { AlmanacDivider } from "@/components/AlmanacDivider";
 import { ProjectsSection } from "@/components/ProjectsSection";
@@ -12,7 +13,7 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-[#F6F2E9] text-[#161614]">
       <Navbar />
-      <TelemetryStrip />
+      <TelemetryStrip rightSlot={<OfflineToggle />} />
       <main>
         <Hero />
         <ProjectsSection />
