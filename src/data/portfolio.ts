@@ -51,9 +51,13 @@ export const PROFILE = {
   githubUrl: "https://github.com/subham-dev-hash",
   linkedinUrl: "https://www.linkedin.com/in/subham-sahoo-37089222b",
   resumePdfPath: "/Subham_Sahoo_Resume.pdf",
-  availability: "Open to Senior Product & Full-Stack / Mobile Roles",
+  availability: "Open to Senior Product, Full-Stack & Mobile Roles",
+  heroHeadline:
+    "Full-stack and React Native engineer shipping software from sub-100ms local SQLite to 50-service Node.js backends.",
+  heroHowIWork:
+    "I like owning the whole seam between client and server—whether that means keeping touch animations smooth while Minimax AI runs off-thread, or tracing 500 monitored sites through OpenTelemetry. I lead a five-person team the same way I write code: clear schemas upfront, fast reviews, and measurable fixes over guesswork.",
   summary:
-    "Product-focused engineer building offline-first React Native apps, distributed Node.js/TypeScript backends, 60 FPS WebGL/WASM CAD studios, and LLM automation pipelines on AWS.",
+    "Full-stack and React Native engineer shipping software from sub-100ms local SQLite to 50-service Node.js backends.",
   web3formsAccessKey: process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "",
 };
 

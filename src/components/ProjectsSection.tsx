@@ -2,15 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  Briefcase,
-  ChevronDown,
-  ChevronUp,
-  ExternalLink,
-  FolderGit2,
-  GitBranch,
-  Layers,
-} from "lucide-react";
+import { ChevronDown, ChevronUp, ExternalLink, FolderGit2 } from "lucide-react";
 import {
   PROJECTS,
   type ProjectCaseStudy,
@@ -35,43 +27,30 @@ function ProjectCard({ project }: { project: ProjectCaseStudy }) {
   );
   const [expanded, setExpanded] = useState(false);
 
-  const isCompany = project.visibility === "Company Product";
-
   return (
     <motion.article
       layout
-      initial={{ opacity: 0, y: 16 }}
+      initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.98 }}
-      transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-      className="group flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0D1117]/90 p-5 transition-colors hover:border-white/20"
+      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+      className="flex flex-col justify-between border border-[#161614] bg-[#FAF7F0] p-5"
     >
       <div>
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <span
-            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] ${
-              isCompany
-                ? "border-sky-400/25 bg-sky-400/10 text-sky-300"
-                : "border-emerald-400/25 bg-emerald-400/10 text-emerald-300"
-            }`}
-          >
-            {isCompany ? (
-              <Briefcase className="h-3 w-3" />
-            ) : (
-              <GitBranch className="h-3 w-3" />
-            )}
-            <span>{project.visibility}</span>
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#CFC7B8] pb-3">
+          <span className="font-mono text-[11px] uppercase tracking-wider text-[#1E40AF]">
+            {project.visibility}
           </span>
 
           {hasScreenshot ? (
-            <div className="flex items-center gap-1 rounded-lg border border-white/10 bg-zinc-950 p-0.5 font-mono text-[11px]">
+            <div className="flex items-center gap-1 border border-[#CFC7B8] bg-[#F6F2E9] p-0.5 font-mono text-[11px]">
               <button
                 type="button"
                 onClick={() => setViewMode("mockup")}
-                className={`rounded-md px-2 py-1 transition-colors ${
+                className={`px-2 py-1 transition-colors ${
                   viewMode === "mockup"
-                    ? "bg-white/10 text-zinc-100"
-                    : "text-zinc-500 hover:text-zinc-300"
+                    ? "bg-[#161614] text-[#F6F2E9]"
+                    : "text-[#524E47] hover:text-[#161614]"
                 }`}
               >
                 Preview
@@ -79,14 +58,13 @@ function ProjectCard({ project }: { project: ProjectCaseStudy }) {
               <button
                 type="button"
                 onClick={() => setViewMode("diagram")}
-                className={`inline-flex items-center gap-1 rounded-md px-2 py-1 transition-colors ${
+                className={`px-2 py-1 transition-colors ${
                   viewMode === "diagram"
-                    ? "bg-sky-400/15 text-sky-300"
-                    : "text-zinc-500 hover:text-zinc-300"
+                    ? "bg-[#161614] text-[#F6F2E9]"
+                    : "text-[#524E47] hover:text-[#161614]"
                 }`}
               >
-                <Layers className="h-3 w-3" />
-                <span>Architecture</span>
+                Architecture
               </button>
             </div>
           ) : null}
@@ -100,21 +78,18 @@ function ProjectCard({ project }: { project: ProjectCaseStudy }) {
           )}
         </div>
 
-        <h3 className="text-lg font-semibold tracking-tight text-zinc-100">
+        <h3 className="font-serif text-xl font-medium tracking-tight text-[#161614]">
           {project.title}
         </h3>
-        <p className="mt-1 text-sm text-zinc-400">{project.subtitle}</p>
+        <p className="mt-1 text-sm text-[#524E47]">{project.subtitle}</p>
 
-        <div className="mt-4 grid grid-cols-3 gap-2">
+        <div className="mt-4 grid grid-cols-3 divide-x divide-[#CFC7B8] border border-[#CFC7B8] bg-[#F6F2E9]">
           {project.metrics.map((metric) => (
-            <div
-              key={metric.label}
-              className="rounded-lg border border-white/10 bg-zinc-950/70 px-2.5 py-2"
-            >
-              <div className="font-mono text-sm font-semibold text-sky-300">
+            <div key={metric.label} className="px-2.5 py-2">
+              <div className="font-mono text-sm font-semibold text-[#C43B1B]">
                 {metric.value}
               </div>
-              <div className="font-mono text-[10px] text-zinc-500">
+              <div className="font-mono text-[10px] text-[#524E47]">
                 {metric.label}
               </div>
             </div>
@@ -122,10 +97,10 @@ function ProjectCard({ project }: { project: ProjectCaseStudy }) {
         </div>
 
         <div className="mt-4">
-          <div className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+          <div className="font-mono text-[10px] uppercase tracking-wider text-[#524E47]">
             Problem
           </div>
-          <p className="mt-1 text-sm leading-relaxed text-zinc-300">
+          <p className="mt-1 text-sm leading-relaxed text-[#383530]">
             {project.problem}
           </p>
         </div>
@@ -134,7 +109,7 @@ function ProjectCard({ project }: { project: ProjectCaseStudy }) {
           <button
             type="button"
             onClick={() => setExpanded((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 font-mono text-xs text-sky-400 transition-colors hover:text-sky-300"
+            className="inline-flex items-center gap-1.5 font-mono text-xs text-[#C43B1B] transition-colors hover:underline"
           >
             {expanded ? (
               <>
@@ -150,7 +125,7 @@ function ProjectCard({ project }: { project: ProjectCaseStudy }) {
           </button>
 
           {expanded ? (
-            <ul className="mt-2.5 space-y-2 border-l border-sky-400/30 pl-3 text-xs leading-relaxed text-zinc-300">
+            <ul className="mt-2.5 space-y-2 border-l-2 border-[#C43B1B] pl-3 text-xs leading-relaxed text-[#383530]">
               {project.architecture.map((bullet, i) => (
                 <li key={i}>{bullet}</li>
               ))}
@@ -159,12 +134,12 @@ function ProjectCard({ project }: { project: ProjectCaseStudy }) {
         </div>
       </div>
 
-      <div className="mt-5 border-t border-white/10 pt-4">
+      <div className="mt-5 border-t border-[#CFC7B8] pt-4">
         <div className="flex flex-wrap gap-1.5">
           {project.stack.map((tech) => (
             <span
               key={tech}
-              className="rounded-md border border-white/10 bg-white/[0.03] px-2 py-0.5 font-mono text-[11px] text-zinc-300"
+              className="border border-[#CFC7B8] bg-[#F6F2E9] px-2 py-0.5 font-mono text-[11px] text-[#161614]"
             >
               {tech}
             </span>
@@ -178,7 +153,7 @@ function ProjectCard({ project }: { project: ProjectCaseStudy }) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-sky-400/35 bg-sky-400/10 px-3 py-1.5 font-mono text-xs text-sky-300 transition-colors hover:bg-sky-400/20"
+                className="inline-flex items-center gap-1.5 bg-[#161614] px-3 py-1.5 font-mono text-xs text-[#F6F2E9] transition-colors hover:bg-[#C43B1B]"
               >
                 <ExternalLink className="h-3.5 w-3.5" />
                 <span>{project.liveUrlLabel}</span>
@@ -190,9 +165,9 @@ function ProjectCard({ project }: { project: ProjectCaseStudy }) {
                 href={project.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 font-mono text-xs text-zinc-200 transition-colors hover:border-white/25 hover:text-white"
+                className="inline-flex items-center gap-1.5 border border-[#161614] bg-[#F6F2E9] px-3 py-1.5 font-mono text-xs text-[#161614] transition-colors hover:bg-[#ECE6D8]"
               >
-                <FolderGit2 className="h-3.5 w-3.5 text-emerald-400" />
+                <FolderGit2 className="h-3.5 w-3.5 text-[#C43B1B]" />
                 <span>GitHub Repo</span>
               </a>
             ) : null}
@@ -216,23 +191,19 @@ export function ProjectsSection() {
         );
 
   return (
-    <section id="work" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
+    <section id="work" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
       <Reveal>
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-sky-400">
-              Proof of Work
+            <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#C43B1B]">
+              Systems &amp; Proof of Work
             </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-zinc-50 sm:text-3xl">
-              Production Case Studies &amp; Systems
+            <h2 className="mt-2 font-serif text-3xl font-medium tracking-tight text-[#161614] sm:text-4xl">
+              Production Case Studies
             </h2>
-            <p className="mt-2 max-w-xl text-sm text-zinc-400 sm:text-base">
-              Real architecture, constraints, and throughput across mobile apps,
-              browser CAD, telemetry, and open-source tooling.
-            </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1 rounded-xl border border-white/10 bg-[#0D1117] p-1 lg:flex-nowrap">
+          <div className="flex flex-wrap items-center gap-1 border border-[#161614] bg-[#FAF7F0] p-1 lg:flex-nowrap">
             {CATEGORIES.map((category) => {
               const isActive = activeCategory === category;
               return (
@@ -240,10 +211,10 @@ export function ProjectsSection() {
                   key={category}
                   type="button"
                   onClick={() => setActiveCategory(category)}
-                  className={`relative whitespace-nowrap rounded-lg px-2.5 py-1.5 font-mono text-xs transition-colors ${
+                  className={`relative whitespace-nowrap px-2.5 py-1.5 font-mono text-xs transition-colors ${
                     isActive
-                      ? "font-semibold text-zinc-950"
-                      : "text-zinc-400 hover:text-zinc-100"
+                      ? "font-medium text-[#F6F2E9]"
+                      : "text-[#524E47] hover:text-[#161614]"
                   }`}
                 >
                   {isActive ? (
@@ -254,7 +225,7 @@ export function ProjectsSection() {
                         stiffness: 380,
                         damping: 32,
                       }}
-                      className="absolute inset-0 rounded-lg bg-sky-400"
+                      className="absolute inset-0 bg-[#161614]"
                     />
                   ) : null}
                   <span className="relative z-10">{category}</span>
@@ -265,7 +236,7 @@ export function ProjectsSection() {
         </div>
       </Reveal>
 
-      <motion.div layout className="mt-10 grid gap-6 md:grid-cols-2">
+      <motion.div layout className="mt-8 grid gap-6 md:grid-cols-2">
         <AnimatePresence mode="popLayout">
           {filteredProjects.map((project) => (
             <ProjectCard key={project.id} project={project} />

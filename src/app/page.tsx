@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
+import { AlmanacDivider } from "@/components/AlmanacDivider";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { TechStackSection } from "@/components/TechStackSection";
@@ -8,13 +9,16 @@ import { ContactSection } from "@/components/ContactSection";
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-[#09090B] text-zinc-100">
+    <div className="min-h-screen bg-[#F6F2E9] text-[#161614]">
       <Navbar />
       <main>
         <Hero />
         <ProjectsSection />
+        <AlmanacDivider label="Experience" />
         <ExperienceSection />
+        <AlmanacDivider label="Stack" />
         <TechStackSection />
+        <AlmanacDivider label="Open Source" />
         <OpenSourceSection />
       </main>
       <ContactSection />

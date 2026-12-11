@@ -364,21 +364,21 @@ const DIAGRAMS: Record<DiagramKind, DiagramSpec> = {
 };
 
 function getStroke(accent: DiagramNode["accent"]) {
-  if (accent === "emerald") return "#10B981";
-  if (accent === "sky") return "#38BDF8";
-  return "#3F3F46";
+  if (accent === "emerald") return "#C43B1B";
+  if (accent === "sky") return "#1E40AF";
+  return "#524E47";
 }
 
 export function ArchitectureDiagram({ kind }: { kind: DiagramKind }) {
   const spec = DIAGRAMS[kind];
 
   return (
-    <div className="rounded-xl border border-white/10 bg-[#07090D] p-3.5 bg-dot-matrix">
-      <div className="mb-2.5 flex items-center justify-between gap-2">
-        <span className="font-mono text-[11px] uppercase tracking-wider text-sky-400">
-          System Topology
+    <div className="border border-[#CFC7B8] bg-[#F6F2E9] p-3.5 bg-draft-dots">
+      <div className="mb-2.5 flex items-center justify-between gap-2 border-b border-[#CFC7B8] pb-1.5">
+        <span className="font-mono text-[10px] uppercase tracking-wider text-[#C43B1B]">
+          System Schematic
         </span>
-        <span className="font-mono text-[11px] text-zinc-500">
+        <span className="font-mono text-[10px] text-[#524E47]">
           {spec.caption}
         </span>
       </div>
@@ -398,7 +398,7 @@ export function ArchitectureDiagram({ kind }: { kind: DiagramKind }) {
             markerHeight="6"
             orient="auto-start-reverse"
           >
-            <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#52525B" />
+            <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1E40AF" />
           </marker>
         </defs>
 
@@ -412,8 +412,9 @@ export function ArchitectureDiagram({ kind }: { kind: DiagramKind }) {
                 y1={edge.y1}
                 x2={edge.x2}
                 y2={edge.y2}
-                stroke="#52525B"
-                strokeWidth="1.4"
+                stroke="#1E40AF"
+                strokeOpacity="0.55"
+                strokeWidth="1.3"
                 strokeDasharray="3 3"
                 markerEnd={`url(#arrow-${kind})`}
               />
@@ -422,7 +423,7 @@ export function ArchitectureDiagram({ kind }: { kind: DiagramKind }) {
                   x={mx}
                   y={my - 6}
                   textAnchor="middle"
-                  fill="#94A3B8"
+                  fill="#524E47"
                   fontSize="9"
                   fontFamily="var(--font-jetbrains-mono), monospace"
                 >
@@ -440,11 +441,9 @@ export function ArchitectureDiagram({ kind }: { kind: DiagramKind }) {
               y={node.y}
               width={node.w}
               height={node.h}
-              rx="8"
-              fill="#0F172A"
-              fillOpacity="0.85"
+              rx="4"
+              fill="#FAF7F0"
               stroke={getStroke(node.accent)}
-              strokeOpacity="0.7"
               strokeWidth="1.2"
             />
             <circle
@@ -456,17 +455,17 @@ export function ArchitectureDiagram({ kind }: { kind: DiagramKind }) {
             <text
               x={node.x + 21}
               y={node.y + 21}
-              fill="#F4F4F5"
+              fill="#161614"
               fontSize="10.5"
               fontWeight="600"
-              fontFamily="var(--font-inter), sans-serif"
+              fontFamily="var(--font-plex-sans), sans-serif"
             >
               {node.title}
             </text>
             <text
               x={node.x + 12}
               y={node.y + 39}
-              fill="#94A3B8"
+              fill="#524E47"
               fontSize="9"
               fontFamily="var(--font-jetbrains-mono), monospace"
             >

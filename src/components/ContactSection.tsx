@@ -1,15 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import {
-  Check,
-  Copy,
-  Download,
-  Github,
-  Linkedin,
-  Mail,
-  Send,
-} from "lucide-react";
+import { Check, Copy, Download, Mail, Send } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 import { Reveal } from "./Reveal";
 
@@ -76,44 +68,46 @@ export function ContactSection() {
   }
 
   return (
-    <footer id="contact" className="border-t border-white/10 bg-[#09090B]">
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
+    <footer
+      id="contact"
+      className="border-t border-[#161614] bg-[#ECE6D8]/55"
+    >
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Reveal>
-              <p className="font-mono text-xs uppercase tracking-widest text-sky-400">
-                05 // Contact
+              <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#C43B1B]">
+                Contact
               </p>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight text-zinc-50 sm:text-3xl">
-                Let&apos;s Build Something Reliable
+              <h2 className="mt-2 font-serif text-3xl font-medium tracking-tight text-[#161614]">
+                Get in Touch
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-                Looking for an engineer who can own React Native performance,
-                Next.js interfaces, and Node.js/AWS distributed backends end to
-                end? Reach out directly.
+              <p className="mt-3 text-sm leading-relaxed text-[#383530]">
+                Email me about senior React Native, full-stack TypeScript, or
+                real-time and 3D product engineering roles—or send a hard
+                systems problem worth solving.
               </p>
 
-              {/* Direct Email Copy Box */}
-              <div className="mt-6 rounded-xl border border-white/10 bg-[#0D1117] p-4">
-                <div className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+              <div className="mt-6 border border-[#161614] bg-[#FAF7F0] p-4">
+                <div className="font-mono text-[11px] uppercase tracking-wider text-[#524E47]">
                   Direct Email
                 </div>
                 <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
                   <a
                     href={`mailto:${PROFILE.email}`}
-                    className="font-mono text-sm text-zinc-100 hover:text-sky-300"
+                    className="font-mono text-sm text-[#161614] hover:text-[#C43B1B]"
                   >
                     {PROFILE.email}
                   </a>
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] px-3 py-1.5 font-mono text-xs text-zinc-200 transition-colors hover:border-sky-400/40 hover:text-sky-300"
+                    className="inline-flex items-center gap-1.5 border border-[#161614] bg-[#F6F2E9] px-3 py-1 font-mono text-xs text-[#161614] transition-colors hover:bg-[#161614] hover:text-[#F6F2E9]"
                   >
                     {copied ? (
                       <>
-                        <Check className="h-3.5 w-3.5 text-emerald-400" />
-                        <span className="text-emerald-300">Copied</span>
+                        <Check className="h-3.5 w-3.5" />
+                        <span>Copied</span>
                       </>
                     ) : (
                       <>
@@ -125,56 +119,51 @@ export function ContactSection() {
                 </div>
               </div>
 
-              <div className="mt-5 flex flex-wrap gap-3">
+              <div className="mt-5 flex flex-wrap gap-2.5">
                 <a
                   href={PROFILE.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-[#0D1117] px-3.5 py-2 font-mono text-xs text-zinc-200 transition-colors hover:border-white/25"
+                  className="border border-[#CFC7B8] bg-[#FAF7F0] px-3.5 py-2 font-mono text-xs text-[#161614] transition-colors hover:border-[#161614]"
                 >
-                  <Github className="h-4 w-4" />
-                  <span>GitHub</span>
+                  GitHub
                 </a>
                 <a
                   href={PROFILE.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-[#0D1117] px-3.5 py-2 font-mono text-xs text-zinc-200 transition-colors hover:border-sky-400/40"
+                  className="border border-[#CFC7B8] bg-[#FAF7F0] px-3.5 py-2 font-mono text-xs text-[#161614] transition-colors hover:border-[#161614]"
                 >
-                  <Linkedin className="h-4 w-4 text-sky-400" />
-                  <span>LinkedIn</span>
+                  LinkedIn
                 </a>
                 <a
                   href={PROFILE.resumePdfPath}
                   download="Subham_Sahoo_Resume.pdf"
-                  className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-[#0D1117] px-3.5 py-2 font-mono text-xs text-zinc-200 transition-colors hover:border-emerald-400/40"
+                  className="inline-flex items-center gap-1.5 border border-[#CFC7B8] bg-[#FAF7F0] px-3.5 py-2 font-mono text-xs text-[#161614] transition-colors hover:border-[#161614]"
                 >
-                  <Download className="h-4 w-4 text-emerald-400" />
+                  <Download className="h-3.5 w-3.5 text-[#C43B1B]" />
                   <span>Resume PDF</span>
                 </a>
               </div>
             </Reveal>
           </div>
 
-          {/* Static-Compatible Contact Form (Web3Forms + mailto fallback) */}
           <div className="lg:col-span-7">
             <Reveal delay={0.08}>
               <form
                 onSubmit={handleSubmit}
-                className="rounded-2xl border border-white/10 bg-[#0D1117] p-6"
+                className="border border-[#161614] bg-[#FAF7F0] p-6"
               >
-                <div className="mb-4 flex items-center justify-between">
-                  <span className="inline-flex items-center gap-2 font-mono text-xs text-zinc-300">
-                    <Mail className="h-4 w-4 text-sky-400" />
-                    Send a Message
-                  </span>
+                <div className="mb-4 flex items-center gap-2 border-b border-[#CFC7B8] pb-3 font-mono text-xs uppercase tracking-wider text-[#161614]">
+                  <Mail className="h-4 w-4 text-[#C43B1B]" />
+                  <span>Send a Direct Note</span>
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
                     <label
                       htmlFor="contact-name"
-                      className="block font-mono text-xs text-zinc-400"
+                      className="block font-mono text-xs text-[#524E47]"
                     >
                       Name
                     </label>
@@ -184,14 +173,14 @@ export function ContactSection() {
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="Recruiter or Founder"
-                      className="mt-1.5 w-full rounded-lg border border-white/10 bg-zinc-950 px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-sky-400/60 focus:outline-none"
+                      placeholder="Your name"
+                      className="mt-1.5 w-full border border-[#CFC7B8] bg-[#F6F2E9] px-3.5 py-2.5 text-sm text-[#161614] placeholder:text-[#8A8377] focus:border-[#161614] focus:outline-none"
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="contact-email"
-                      className="block font-mono text-xs text-zinc-400"
+                      className="block font-mono text-xs text-[#524E47]"
                     >
                       Email
                     </label>
@@ -202,7 +191,7 @@ export function ContactSection() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@company.com"
-                      className="mt-1.5 w-full rounded-lg border border-white/10 bg-zinc-950 px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-sky-400/60 focus:outline-none"
+                      className="mt-1.5 w-full border border-[#CFC7B8] bg-[#F6F2E9] px-3.5 py-2.5 text-sm text-[#161614] placeholder:text-[#8A8377] focus:border-[#161614] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -210,9 +199,9 @@ export function ContactSection() {
                 <div className="mt-4">
                   <label
                     htmlFor="contact-message"
-                    className="block font-mono text-xs text-zinc-400"
+                    className="block font-mono text-xs text-[#524E47]"
                   >
-                    Project or Role Details
+                    Message
                   </label>
                   <textarea
                     id="contact-message"
@@ -220,8 +209,8 @@ export function ContactSection() {
                     required
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Share role scope, timeline, or technical challenges..."
-                    className="mt-1.5 w-full rounded-lg border border-white/10 bg-zinc-950 px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-sky-400/60 focus:outline-none"
+                    placeholder="Role scope, product stage, or engineering challenge..."
+                    className="mt-1.5 w-full border border-[#CFC7B8] bg-[#F6F2E9] px-3.5 py-2.5 text-sm text-[#161614] placeholder:text-[#8A8377] focus:border-[#161614] focus:outline-none"
                   />
                 </div>
 
@@ -229,27 +218,27 @@ export function ContactSection() {
                   <button
                     type="submit"
                     disabled={status === "submitting"}
-                    className="inline-flex items-center gap-2 rounded-lg bg-sky-400 px-5 py-2.5 text-sm font-semibold text-zinc-950 transition-colors hover:bg-sky-300 disabled:opacity-60"
+                    className="inline-flex items-center gap-2 bg-[#161614] px-5 py-2.5 font-mono text-xs uppercase tracking-wider text-[#F6F2E9] transition-colors hover:bg-[#C43B1B] disabled:opacity-60"
                   >
-                    <Send className="h-4 w-4" />
+                    <Send className="h-3.5 w-3.5" />
                     <span>
                       {status === "submitting" ? "Sending..." : "Send Message"}
                     </span>
                   </button>
 
                   {status === "sent" ? (
-                    <span className="font-mono text-xs text-emerald-400">
-                      Message received! I&apos;ll reply shortly.
+                    <span className="font-mono text-xs text-[#1E40AF]">
+                      Message delivered. I&apos;ll reply shortly.
                     </span>
                   ) : null}
                   {status === "mailto" ? (
-                    <span className="font-mono text-xs text-sky-300">
-                      Opened your email client with the draft.
+                    <span className="font-mono text-xs text-[#524E47]">
+                      Opened your email draft to {PROFILE.email}.
                     </span>
                   ) : null}
                   {status === "error" ? (
-                    <span className="font-mono text-xs text-amber-300">
-                      Submission failed — please email {PROFILE.email} directly.
+                    <span className="font-mono text-xs text-[#C43B1B]">
+                      Submission failed — email {PROFILE.email} directly.
                     </span>
                   ) : null}
                 </div>
@@ -258,14 +247,11 @@ export function ContactSection() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-8 text-xs text-zinc-500 sm:flex-row">
-          <p className="font-mono">
-            © {new Date().getFullYear()} {PROFILE.name}. Built with Next.js
-            Static Export.
+        <div className="mt-14 flex flex-col items-center justify-between gap-2 border-t border-[#CFC7B8] pt-6 font-mono text-xs text-[#524E47] sm:flex-row">
+          <p>
+            © {new Date().getFullYear()} {PROFILE.name}
           </p>
-          <p className="font-mono">
-            Deployed via GitHub Actions → subham-dev-hash.github.io
-          </p>
+          <p>Blueprint × Almanac · Static Export on GitHub Pages</p>
         </div>
       </div>
     </footer>
